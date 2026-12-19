@@ -84,7 +84,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .hero-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,26,18,.95) 0%,rgba(8,26,18,.86) 24%,rgba(8,26,18,.5) 46%,rgba(8,26,18,0) 72%)}
 .hero h1{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:0 20px 18px;color:#fff;font-weight:800;font-size:clamp(1.42rem,1.1rem + 1.35vw,1.62rem);line-height:1.28;letter-spacing:-.025em;word-break:keep-all;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .hero h1 em{font-style:normal;color:#B7E4C7}
-.hero h1 .br-d{display:none}
 @media (min-width:761px){
   .hero{padding:26px 0 0}
   .hero-card{border-radius:30px}
@@ -92,7 +91,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   .hero-card::after{background:linear-gradient(to top,rgba(8,26,18,.94) 0%,rgba(8,26,18,.78) 26%,rgba(8,26,18,.36) 48%,rgba(8,26,18,0) 72%)}
   .hero h1{padding:0 40px 30px;font-size:clamp(2rem,1.2rem + 2.4vw,3rem);line-height:1.26}
   .hero h1 .br-m{display:none}
-  .hero h1 .br-d{display:inline}
 }
 
 /* ── 두 갈래 큰 카드: 부모님 돌봄 / 사회복지 실무 ── */
@@ -312,7 +310,7 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-card">
       <img src="assets/hero-salpiso.jpg" width="1280" height="720" alt="햇살 드는 정갈한 거실 소파에 나란히 앉아 편안하게 이야기를 나누는 사회복지사와 환하게 웃는 어르신" fetchpriority="high" decoding="async" />
-      <h1 id="hero-title">부모님 돌봄부터<br class="br-m" /> 사회복지 실무까지,<br class="br-d" /> <em>18년차 센터장</em>이 답합니다</h1>
+      <h1 id="hero-title">부모님 돌봄부터<br class="br-m" /> 사회복지 실무까지,<br /><em>18년차 센터장</em>이 답합니다</h1>
     </div>
   </section>
 
@@ -330,7 +328,7 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
         <span class="ask-thumb"><img src="assets/practice-thumb.jpg" width="720" height="540" alt="정돈된 사회복지 실무 서류철과 노트북, 펜이 놓인 깔끔한 책상" loading="lazy" decoding="async" /></span>
         <span class="ask-body">
           <span class="ask-name">사회복지 실무</span>
-          <span class="ask-desc">초기상담기록지 · 사업계획서 · 어르신 활동 60종 · 서식 35종</span>
+          <span class="ask-desc">초기상담기록지 · 사업계획서 · 활동 60종 · 서식 35종</span>
           <span class="ask-meta">글 3편 보기 <span class="arrow" aria-hidden="true">→</span></span>
         </span>
       </button>
