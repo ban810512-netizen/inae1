@@ -55,8 +55,8 @@ a{color:var(--green-2)}
 
 /* ── 머리글: 살 로고 + 살피소 한 줄 ── */
 .site-head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
-.head-row{display:flex;align-items:center;min-height:54px;padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:5px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px;min-width:0}
+.head-row{display:flex;align-items:center;min-height:48px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:40px;min-width:0}
 .brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--green);color:#fff;font-weight:800;font-size:1.1rem;line-height:1;letter-spacing:-.02em;flex:none}
 .brand-text{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
 .brand-word{font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.025em;color:var(--ink)}
@@ -71,26 +71,24 @@ a{color:var(--green-2)}
 }
 
 /* ── 소개: 여기가 뭐 하는 곳인지 한눈에 ── */
-.intro{padding:8px 0 0}
-.intro-box{position:relative;overflow:hidden;background:var(--green-soft);border:1px solid var(--green-line);border-radius:16px;padding:13px 16px 13px 19px}
+.intro{padding:6px 0 0}
+.intro-box{position:relative;overflow:hidden;background:var(--green-soft);border:1px solid var(--green-line);border-radius:16px;padding:10px 15px 10px 19px}
 .intro-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green)}
-.intro-eyebrow{margin:0 0 2px;font-weight:800;font-size:.72rem;line-height:1.35;letter-spacing:.02em;color:var(--green)}
-.intro-title{margin:0 0 5px;font-weight:800;font-size:1.04rem;line-height:1.4;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+.intro-title{margin:0 0 4px;font-weight:800;font-size:1.05rem;line-height:1.34;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
 .intro-title em{font-style:normal;color:var(--green)}
-.intro-desc{margin:0;font-size:.84rem;line-height:1.62;letter-spacing:-.015em;color:var(--ink-soft);word-break:keep-all}
+.intro-desc{margin:0;font-size:.86rem;line-height:1.55;letter-spacing:-.015em;color:var(--ink-soft);word-break:keep-all}
 .intro-desc strong{font-weight:700;color:var(--ink)}
 @media (min-width:641px){
   .intro{padding:16px 0 0}
   .intro-box{border-radius:20px;padding:18px 24px 18px 27px}
   .intro-box::before{width:5px}
-  .intro-eyebrow{font-size:.78rem;margin-bottom:3px}
   .intro-title{font-size:clamp(1.25rem,1.08rem + .6vw,1.5rem);line-height:1.38;margin-bottom:6px}
   .intro-title .br-m{display:none}
   .intro-desc{font-size:.96rem;line-height:1.66}
 }
 
 /* ── 히어로: 대표 사진 위 굵은 고딕 제목 ── */
-.hero{padding:8px 0 0}
+.hero{padding:6px 0 0}
 .hero-card{position:relative;margin:0;display:block;border-radius:22px;overflow:hidden;background:var(--green);box-shadow:var(--shadow-md);isolation:isolate}
 .hero-card img{width:100%;height:184px;object-fit:cover;object-position:center 32%;display:block}
 .hero-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,26,18,.95) 0%,rgba(8,26,18,.86) 24%,rgba(8,26,18,.5) 46%,rgba(8,26,18,0) 72%)}
@@ -106,13 +104,13 @@ a{color:var(--green-2)}
 }
 
 /* ── 사진형 바로가기: 왼쪽 썸네일 + 굵은 제목 · 짧은 설명 · 원형 화살표 ── */
-.shortcuts{padding:8px 0 4px}
-.sc-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.shortcuts{padding:6px 0 4px}
+.sc-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
 .sc-card{display:grid;grid-template-columns:96px minmax(0,1fr) 50px;align-items:stretch;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .sc-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--green-line)}
 .sc-card:active{transform:translateY(0)}
-.sc-thumb{display:block;overflow:hidden;background:var(--surface-2);min-height:88px}
-.sc-thumb img{width:100%;height:100%;min-height:88px;object-fit:cover;object-position:center;display:block;transition:transform .5s ease}
+.sc-thumb{display:block;overflow:hidden;background:var(--surface-2);min-height:82px}
+.sc-thumb img{width:100%;height:100%;min-height:82px;object-fit:cover;object-position:center;display:block;transition:transform .5s ease}
 .sc-card:hover .sc-thumb img{transform:scale(1.05)}
 .sc-body{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;padding:10px 16px 10px 14px;word-break:keep-all}
 .sc-name{display:block;font-weight:800;font-size:1.08rem;line-height:1.3;letter-spacing:-.025em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
@@ -169,7 +167,6 @@ a{color:var(--green-2)}
 <main id="top">
   <section class="intro wrap" aria-labelledby="intro-title">
     <div class="intro-box">
-      <p class="intro-eyebrow">살피소는</p>
       <h2 class="intro-title" id="intro-title"><em>18년차 센터장</em>이 직접 만든<br class="br-m" /> 어르신 돌봄 · 사회복지 실무 허브</h2>
       <p class="intro-desc">경남 산청인애노인통합지원센터 <strong>반철영 센터장</strong>이 현장에서 바로 쓰는 <strong>실무서식 35종</strong>·<strong>어르신 활동 60종</strong>과 부모님 돌봄 정보를 나누는 곳입니다.</p>
     </div>
