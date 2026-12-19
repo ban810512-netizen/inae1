@@ -174,6 +174,15 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .badge-care{background:var(--green-soft);color:var(--green)}
 .badge-practice{background:#E8EEF5;color:#334155}
 .list-empty{padding:28px 4px;color:var(--muted)}
+.q-more-btn{appearance:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;width:100%;min-height:56px;margin-top:4px;padding:12px 16px;border:1px solid var(--green);border-radius:16px;background:var(--green-soft);color:var(--green);font-weight:800;font-size:1rem;letter-spacing:-.02em;line-height:1.4;cursor:pointer;word-break:keep-all;transition:background .15s,color .15s,transform .15s}
+.q-more-btn:hover{background:var(--green);color:#fff}
+.q-more-btn:active{transform:translateY(1px)}
+.q-more-btn .more-count{font-weight:700;font-size:.85rem;color:var(--green-2)}
+.q-more-btn:hover .more-count{color:rgba(255,255,255,.86)}
+.q-more-btn .more-arrow{display:inline-block;font-size:.95rem;line-height:1}
+.q-more-btn[hidden],.q-collapse-btn[hidden]{display:none}
+.q-collapse-btn{appearance:none;display:block;margin:8px auto 0;min-height:44px;padding:0 16px;border:0;background:none;color:var(--muted);font-weight:700;font-size:.86rem;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.q-collapse-btn:hover{color:var(--green)}
 @media (max-width:640px){
   .q-item{grid-template-columns:36px minmax(0,1fr);column-gap:12px;padding:18px 16px 18px 14px;border-radius:16px}
   .q-no{width:36px;height:36px;border-radius:10px;font-size:.84rem}
@@ -205,9 +214,22 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 /* 소개 보기 상태 */
 body[data-view="about"] .ask, body[data-view="about"] .quick, body[data-view="about"] .layout{display:none}
 body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
+body[data-view="about"] .about-compact{display:none}
+body:not([data-view="about"]) .about-full{display:none}
 
 /* ── 소개 ── */
-.about{padding:56px 0 28px;border-top:1px solid var(--line);margin-top:48px;scroll-margin-top:96px}
+.about{padding:36px 0 24px;border-top:1px solid var(--line);margin-top:28px;scroll-margin-top:96px}
+.about-compact{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:18px 20px}
+.about-compact-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0;font-weight:800;font-size:1.1rem;letter-spacing:-.025em;line-height:1.4;color:var(--ink)}
+.about-compact-name span{font-weight:700;font-size:.85rem;letter-spacing:-.01em;color:var(--green)}
+.about-compact-sig{margin:8px 0 16px;font-weight:700;font-size:.96rem;line-height:1.65;letter-spacing:-.02em;color:var(--ink-soft);word-break:keep-all}
+.about-compact .btn{width:100%}
+@media (min-width:640px){
+  .about-compact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 26px}
+  .about-compact-sig{margin:0;flex:1 1 280px}
+  .about-compact-name{flex:1 1 100%}
+  .about-compact .btn{width:auto;flex:none}
+}
 .about h2{font-weight:800;font-size:clamp(1.55rem,1.3rem + 1.2vw,2.05rem);letter-spacing:-.025em;line-height:1.35;margin:0 0 8px;color:var(--ink)}
 .about-lead{margin:0 0 24px;color:var(--muted);font-size:1rem;line-height:1.7}
 .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
@@ -412,6 +434,8 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
       </div>
       <ol class="q-list" id="q-list-ol"></ol>
       <p class="list-empty" id="list-empty" hidden>이 갈래의 글은 아직 없습니다.</p>
+      <button type="button" class="q-more-btn" id="q-more" aria-controls="q-list-ol" aria-expanded="false" hidden>전체 글 7편 모두 보기</button>
+      <button type="button" class="q-collapse-btn" id="q-collapse" aria-controls="q-list-ol" hidden>글 목록 접기 ↑</button>
     </section>
 
     <aside class="side" aria-label="살피소 자료실과 상담 안내">
@@ -444,6 +468,12 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
   <section class="about wrap" id="about" aria-labelledby="about-title">
     <h2 id="about-title">살피소 소개</h2>
     <p class="about-lead">부모님 돌봄과 사회복지 현장 실무, 18년차 센터장이 직접 답합니다.</p>
+    <div class="about-compact">
+      <p class="about-compact-name">반철영 <span>산청인애노인통합지원센터 센터장 · 18년차 사회복지사</span></p>
+      <p class="about-compact-sig">여가·맛집 나들이 같은 일상 관리가 먼저, 내 집에서 행복한 여생.</p>
+      <a class="btn btn-primary" href="#about" data-goto="about">살피소 소개 자세히 보기 →</a>
+    </div>
+    <div class="about-full">
     <div class="about-grid">
       <div class="profile">
         <p class="profile-name">반철영</p>
@@ -469,6 +499,7 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
       <a class="channel" href="https://salpiso-care.ban810512.chatgpt.site/practice-library" target="_blank" rel="noopener noreferrer"><small>살피소 자료실</small><strong>실무서식 35종 · 활동 60종</strong></a>
     </div>
     <p class="about-note">살피소가 자체 제작한 참고자료이며 법정·지자체 지정서식을 대체하지 않습니다. 활동 자료는 여가·교감을 위한 자료이며 진단·치료를 대신하지 않습니다. 제도와 금액은 해마다, 그리고 지자체마다 달라질 수 있으니 신청 전에 한 번 더 확인해 주세요. 이 블로그는 2026년 12월 19일 기준으로 정리했습니다.</p>
+    </div>
   </section>
 </main>
 
@@ -1483,6 +1514,8 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
   var listEl = document.getElementById('q-list-ol');
   var noteEl = document.getElementById('list-note');
   var emptyEl = document.getElementById('list-empty');
+  var moreBtn = document.getElementById('q-more');
+  var collapseBtn = document.getElementById('q-collapse');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var reader = document.getElementById('reader');
   var sheet = reader.querySelector('.reader-sheet');
@@ -1491,6 +1524,8 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
   var view = 'all';
   var currentSlug = null;
   var lastFocus = null;
+  var expandedAll = false;
+  var FEATURED = ['winter-care', 'care-vs-ltci', 'activity-60'];
 
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -1500,10 +1535,18 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
   function badgeClass(cat){ return cat === 'care' ? 'badge-care' : 'badge-practice'; }
 
   function renderList(){
-    var items = (view === 'care' || view === 'practice') ? POSTS.filter(function(p){ return p.cat === view; }) : POSTS;
-    listEl.innerHTML = items.map(function(p, i){
+    var items;
+    if(view === 'care' || view === 'practice'){
+      items = POSTS.filter(function(p){ return p.cat === view; });
+    } else if(view === 'all'){
+      items = expandedAll ? POSTS : FEATURED.map(function(s){ return POSTS.filter(function(p){ return p.slug === s; })[0]; }).filter(Boolean);
+    } else {
+      items = POSTS;
+    }
+    listEl.innerHTML = items.map(function(p){
+      var no = POSTS.indexOf(p) + 1;
       return '<li class="q-row"><button class="q-item" type="button" data-open="' + p.slug + '">' +
-        '<span class="q-no" aria-hidden="true">Q' + (i + 1) + '</span>' +
+        '<span class="q-no" aria-hidden="true">Q' + no + '</span>' +
         '<span class="q-main">' +
           '<span class="q-meta"><span class="badge ' + badgeClass(p.cat) + '">' + esc(p.badge) + '</span>' +
           '<time datetime="' + p.date + '">' + esc(p.dateLabel) + '</time><span>' + esc(p.read) + '</span></span>' +
@@ -1519,12 +1562,25 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
       care: POSTS.filter(function(p){ return p.cat === 'care'; }).length,
       practice: POSTS.filter(function(p){ return p.cat === 'practice'; }).length
     };
-    noteEl.textContent = view === 'all' ? '전체 ' + POSTS.length + '편' : names[view] + ' ' + counts[view] + '편 · 전체 ' + POSTS.length + '편';
+    var remaining = POSTS.length - items.length;
+    var collapsedAll = view === 'all' && !expandedAll && remaining > 0;
+    noteEl.textContent = view === 'all'
+      ? (collapsedAll ? '대표 ' + items.length + '편 · 전체 ' + POSTS.length + '편' : '전체 ' + POSTS.length + '편')
+      : names[view] + ' ' + counts[view] + '편 · 전체 ' + POSTS.length + '편';
+    if(moreBtn){
+      moreBtn.hidden = !collapsedAll;
+      moreBtn.setAttribute('aria-expanded', expandedAll ? 'true' : 'false');
+      moreBtn.innerHTML = '전체 글 ' + POSTS.length + '편 모두 보기 <span class="more-count">(' + remaining + '편 더 있음)</span> <span class="more-arrow" aria-hidden="true">↓</span>';
+    }
+    if(collapseBtn){
+      collapseBtn.hidden = !(view === 'all' && expandedAll);
+    }
   }
 
   function setView(next, opts){
     opts = opts || {};
     view = next;
+    if(next === 'all') expandedAll = false;
     document.body.dataset.view = next;
     tabs.forEach(function(t){
       t.setAttribute('aria-pressed', t.dataset.view === next ? 'true' : 'false');
@@ -1641,6 +1697,27 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
       setView(t.dataset.view, {scroll:true});
     });
   });
+
+  if(moreBtn){
+    moreBtn.addEventListener('click', function(){
+      expandedAll = true;
+      renderList();
+      var firstNew = POSTS.filter(function(p){ return FEATURED.indexOf(p.slug) === -1; })[0];
+      var target = firstNew ? listEl.querySelector('[data-open="' + firstNew.slug + '"]') : null;
+      if(target && typeof target.focus === 'function'){
+        try { target.focus({preventScroll:false}); } catch(e){ target.focus(); }
+      }
+    });
+  }
+  if(collapseBtn){
+    collapseBtn.addEventListener('click', function(){
+      expandedAll = false;
+      renderList();
+      if(moreBtn && !moreBtn.hidden && typeof moreBtn.focus === 'function'){
+        try { moreBtn.focus({preventScroll:false}); } catch(e){ moreBtn.focus(); }
+      }
+    });
+  }
 
   document.addEventListener('keydown', function(e){
     if(reader.hidden) return;
