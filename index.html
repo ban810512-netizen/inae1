@@ -72,13 +72,15 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-weight:600;font-size:.92rem;white-space:nowrap;cursor:pointer;min-height:42px;padding:0 16px;border-radius:999px;flex:0 0 auto;transition:background-color .15s,color .15s,border-color .15s}
 .tab:hover{border-color:var(--green-line);color:var(--green);background:var(--green-soft)}
 .tab[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .br-m{display:none}
+@media (max-width:640px){ .br-m{display:inline} }
 @media (max-width:760px){
-  .head-row{gap:8px;min-height:0;padding-top:10px;padding-bottom:12px}
-  .brand-word{font-size:1.3rem}
+  .head-row{gap:6px;min-height:0;padding-top:8px;padding-bottom:10px}
+  .brand-word{font-size:1.26rem}
   .brand-word small{font-size:.68rem}
-  .tabs{flex:1 1 100%;margin:0 -20px;padding:2px 20px 4px;width:calc(100% + 40px)}
-  .tab{min-height:40px;padding:0 15px;font-size:.9rem}
-  .ask,.posts,.about{scroll-margin-top:150px}
+  .tabs{flex:1 1 100%;gap:4px}
+  .tab{min-height:40px;padding:0 11px;font-size:.82rem}
+  .ask,.posts,.about{scroll-margin-top:136px}
 }
 
 /* ── 히어로: 타이포 + 실사 사진 ── */
@@ -128,6 +130,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* ── 목록 + 사이드바 ── */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:44px;align-items:start;padding-bottom:8px}
+@media (max-width:979px){ .layout{grid-template-columns:minmax(0,1fr);gap:32px} }
 .posts{min-width:0;scroll-margin-top:96px}
 .list-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:16px}
 .list-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,1.15rem + .9vw,1.8rem);letter-spacing:-.03em;line-height:1.35;margin:0;color:var(--ink)}
@@ -317,7 +320,7 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">산청인애노인통합지원센터 · 살피소</p>
-      <h1 id="hero-title">부모님 돌봄과 사회복지 현장 실무,<br /><em>18년차 센터장</em>이<br />직접 답합니다</h1>
+      <h1 id="hero-title">부모님 돌봄과<br class="br-m" /> 사회복지 현장 실무,<br /><em>18년차 센터장</em>이<br />직접 답합니다</h1>
       <p class="hero-lead">경남 산청에서 18년을 현장에서 일해 온 반철영 센터장이 재가노인지원서비스와 경남형 통합돌봄, 사회복지 실무 서식을 직접 씁니다. 법·지침·매뉴얼 근거를 확인한 것만, 현장에서 바로 쓰는 말로 정리합니다.</p>
       <dl class="hero-stats">
         <div><dt>실무 글</dt><dd>7편</dd></div>
