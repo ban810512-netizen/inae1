@@ -209,7 +209,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .side-card.phone .side-small b{color:#fff}
 .side-about{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:.9rem;color:var(--green);text-decoration:none}
 .side-about:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:979px){ .side{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))} }
+@media (max-width:979px){ .side{display:none} .layout{gap:0} }
 
 /* 소개 보기 상태 */
 body[data-view="about"] .ask, body[data-view="about"] .quick, body[data-view="about"] .layout{display:none}
