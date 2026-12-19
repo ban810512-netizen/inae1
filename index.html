@@ -70,25 +70,8 @@ a{color:var(--green-2)}
   .brand-sub{font-size:.76rem;padding-left:10px}
 }
 
-/* ── 소개: 여기가 뭐 하는 곳인지 한눈에 ── */
-.intro{padding:6px 0 0}
-.intro-box{position:relative;overflow:hidden;background:var(--green-soft);border:1px solid var(--green-line);border-radius:16px;padding:10px 15px 10px 19px}
-.intro-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green)}
-.intro-title{margin:0 0 4px;font-weight:800;font-size:1.05rem;line-height:1.34;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
-.intro-title em{font-style:normal;color:var(--green)}
-.intro-desc{margin:0;font-size:.86rem;line-height:1.55;letter-spacing:-.015em;color:var(--ink-soft);word-break:keep-all}
-.intro-desc strong{font-weight:700;color:var(--ink)}
-@media (min-width:641px){
-  .intro{padding:16px 0 0}
-  .intro-box{border-radius:20px;padding:18px 24px 18px 27px}
-  .intro-box::before{width:5px}
-  .intro-title{font-size:clamp(1.25rem,1.08rem + .6vw,1.5rem);line-height:1.38;margin-bottom:6px}
-  .intro-title .br-m{display:none}
-  .intro-desc{font-size:.96rem;line-height:1.66}
-}
-
 /* ── 히어로: 대표 사진 위 굵은 고딕 제목 ── */
-.hero{padding:6px 0 0}
+.hero{padding:12px 0 0}
 .hero-card{position:relative;margin:0;display:block;border-radius:22px;overflow:hidden;background:var(--green);box-shadow:var(--shadow-md);isolation:isolate}
 .hero-card img{width:100%;height:184px;object-fit:cover;object-position:center 32%;display:block}
 .hero-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,26,18,.95) 0%,rgba(8,26,18,.86) 24%,rgba(8,26,18,.5) 46%,rgba(8,26,18,0) 72%)}
@@ -166,13 +149,6 @@ a{color:var(--green-2)}
 </header>
 
 <main id="top">
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <div class="intro-box">
-      <h2 class="intro-title" id="intro-title"><em>18년차 센터장</em>이 직접 만든<br class="br-m" /> 어르신 돌봄 · 사회복지 실무 허브</h2>
-      <p class="intro-desc">경남 산청인애노인통합지원센터 <strong>반철영 센터장</strong>이 현장에서 바로 쓰는 <strong>실무서식 35종</strong>·<strong>어르신 활동 60종</strong>과 부모님 돌봄 정보를 나누는 곳입니다.</p>
-    </div>
-  </section>
-
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-card">
       <img src="assets/hero-salpiso.jpg" width="1280" height="720" alt="햇살 드는 정갈한 거실 소파에 나란히 앉아 편안하게 이야기를 나누는 사회복지사와 환하게 웃는 어르신" fetchpriority="high" decoding="async" />
