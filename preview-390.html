@@ -11,19 +11,20 @@
 </style>
 </head>
 <body>
-<iframe id="preview-frame" src="./index.html" title="390px 미리보기"></iframe>
+<iframe id="preview-frame" title="390px 미리보기"></iframe>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
   var v = q.get('v');
   var frame = document.getElementById('preview-frame');
-  if(v){
-    frame.addEventListener('load', function(){
+  frame.addEventListener('load', function(){
+    if(v){
       var d = frame.contentDocument;
       var b = d && d.querySelector('.tab[data-view="' + v + '"]');
       if(b) b.click();
-    });
-  }
+    }
+  });
+  frame.src = './index.html?cb=' + Date.now();
 })();
 </script>
 </body>
