@@ -1473,7 +1473,7 @@ body[data-view="about"] .about{padding-top:28px;border-top:0;margin-top:0}
       care: POSTS.filter(function(p){ return p.cat === 'care'; }).length,
       practice: POSTS.filter(function(p){ return p.cat === 'practice'; }).length
     };
-    noteEl.textContent = names[view] + ' ' + counts[view] + '편 · 전체 ' + POSTS.length + '편';
+    noteEl.textContent = view === 'all' ? '전체 ' + POSTS.length + '편' : names[view] + ' ' + counts[view] + '편 · 전체 ' + POSTS.length + '편';
   }
 
   function setView(next, opts){
