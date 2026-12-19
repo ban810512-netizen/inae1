@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FFFFFF" />
+<meta name="description" content="처음 들어온 사회복지 실무자를 위한 살피소 실무자 TOP 5 가이드 — 어르신 활동 60종 자료집, 초기상담·욕구조사·서비스 계획 세트, 문서 작성실, 지도점검 체크리스트, 소통카드." />
+<title>살피소 실무자 TOP 5 가이드 — 오늘 뭐부터 쓰지?</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{
+  --bg:#fff; --surface:#F8F9FA; --surface2:#F1F5F9;
+  --ink:#1E293B; --soft:#475569; --muted:#64748B;
+  --green:#1B4332; --green2:#2D6A4F; --green-soft:#E9F1EC; --green-line:#C7DCCF;
+  --teal:#2F6F6A; --navy:#17324A; --warn:#6D513A; --warn-bg:#F7E5D7;
+  --line:#E5E9EF; --line2:#CBD5E1;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip}
+a{color:var(--green2)}
+.wrap{width:min(980px,calc(100% - 36px));margin-inline:auto}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:30}
+.top .backlink{display:inline-flex;align-items:center;min-height:34px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:.8rem;white-space:nowrap;margin-right:2px}
+.top .backlink:hover{border-color:var(--green-line);background:var(--green-soft);color:var(--green)}
+.top .row{display:flex;align-items:center;gap:10px;min-height:52px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.top .word{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.top .sub{font-size:.78rem;color:var(--muted);border-left:1px solid var(--line2);padding-left:8px;font-weight:600}
+.hero{padding:22px 0 6px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--teal);letter-spacing:.02em;margin:0 0 4px}
+h1{font-weight:800;font-size:clamp(1.7rem,1.2rem+2.4vw,2.5rem);line-height:1.2;letter-spacing:-.03em;margin:0 0 8px;color:var(--navy)}
+.lead{color:var(--soft);font-size:1rem;margin:0 0 12px}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:9px 14px;font-size:.84rem;font-weight:600;margin:10px 0 0}
+.legend{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.legend b.t{font-weight:700}
+.t-teal{color:#2F6F6A}.t-brown{color:#9A5B25}.t-navy{color:#17324A}.t-blue{color:#2D5F9A}.t-purple{color:#6A4C93}
+h2{font-size:1.32rem;font-weight:800;letter-spacing:-.025em;margin:34px 0 10px;color:var(--navy);display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:var(--green)}
+.top5{display:grid;gap:14px;margin-top:12px}
+.card{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 30px -24px rgba(15,23,42,.25);padding:18px 18px 16px;position:relative;overflow:hidden}
+.card .num{position:absolute;right:14px;top:8px;font-size:3.6rem;font-weight:800;line-height:1;color:var(--green-soft);letter-spacing:-.04em}
+.card h3{margin:0 0 2px;font-size:1.22rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);padding-right:70px}
+.card .one{color:var(--green2);font-weight:700;font-size:.95rem;margin:0 0 10px}
+.card dl{margin:0;display:grid;grid-template-columns:66px 1fr;gap:6px 10px;font-size:.93rem}
+.card dt{font-weight:800;color:var(--teal);font-size:.84rem;padding-top:2px}
+.card dd{margin:0;color:var(--ink)}
+.card ol{margin:2px 0 0;padding-left:18px}
+.card ol li{margin:1px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:.83rem;line-height:1.2}
+.pill.alt{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+.pill:hover{filter:brightness(1.1)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 4px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700;font-size:.84rem}
+tr:nth-child(even) td{background:#F8FAFB}
+td b{color:var(--navy)}
+.tbl-wrap{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}
+.box h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;color:var(--navy)}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:3px 0;font-size:.92rem}
+.notes{counter-reset:n;display:grid;gap:8px;padding:0;margin:8px 0 0;list-style:none}
+.notes li{position:relative;padding:9px 12px 9px 40px;border:1px solid var(--line);border-radius:12px;font-size:.92rem;background:#fff}
+.notes li::before{counter-increment:n;content:counter(n);position:absolute;left:11px;top:9px;width:21px;height:21px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:.76rem;display:grid;place-items:center}
+.files{display:grid;gap:8px;margin-top:8px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--ink);background:#fff}
+.file:hover{border-color:var(--green-line);background:var(--green-soft)}
+.file b{color:var(--navy)}
+.file span{font-size:.8rem;color:var(--muted);white-space:nowrap}
+footer{border-top:1px solid var(--line);background:var(--surface);margin-top:36px;padding:18px 0 28px;font-size:.8rem;color:var(--muted)}
+footer strong{display:block;color:var(--ink);font-weight:800;font-size:.92rem}
+footer a{color:var(--soft);text-decoration:none;font-weight:700}
+@media print{
+  header.top{position:static}
+  body{font-size:11px}
+  .card,.box,.file{box-shadow:none;break-inside:avoid}
+  h2{margin-top:18px}
+  a{color:inherit;text-decoration:none}
+  .pill{background:#eee;color:#111;border:1px solid #bbb}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="backlink" href="forms.html">← 자료실</a>
+    <span class="mark" aria-hidden="true">살</span>
+    <span class="word">살피소 실무자 가이드</span>
+    <span class="sub">산청인애노인통합지원센터</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">처음 들어온 사회복지 실무자를 위한</p>
+    <h1>실무자 TOP 5<br />— 오늘 뭐부터 쓰지?</h1>
+    <p class="lead">살피소에는 실무서식 35종, 어르신 활동 60종, 화면 도구 11종이 있습니다. 현장에서 가장 먼저 손이 가는 <b>다섯 가지</b>를 순서대로 골랐습니다. 언제 쓰나 · 무엇이 들어 있나 · 처음 5분 사용법을 함께 붙였습니다.</p>
+    <div class="notice">기준일 2026. 12. 20. · 살피소 공개 사이트의 실제 파일과 도구를 기준으로 정리했습니다. 살피소 자료는 자체 제작 참고자료이며 법정·지자체 지정서식을 대체하지 않습니다.</div>
+    <p class="legend"><b class="t-teal t">[본인 말]</b> 당사자가 한 말 · <b class="t-brown t">[가족 말]</b> 가족이 한 말 · <b class="t-navy t">[확인]</b> 담당자가 확인한 사실 · <b class="t-blue t">[관찰]</b> 방문 중 직접 본 사실 · <b class="t-purple t">[판단]</b> 담당자 판단</p>
+  </section>
+
+  <h2>한눈에 보는 TOP 5</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>순위</th><th>자료</th><th>언제 쓰나</th><th>형식 · 분량</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><b>어르신 활동 60종 자료집</b></td><td>내일 당장 프로그램을 돌려야 할 때</td><td>PDF 125쪽 · 진행안 60종 · 화면 놀이 6종</td></tr>
+      <tr><td><b>2</b></td><td><b>초기상담 → 욕구조사 → 서비스 계획 세트</b></td><td>새 어르신 첫 방문·초기접수 기록</td><td>Word 3종 + 예시 PDF 2쪽 + 새 예시 3종</td></tr>
+      <tr><td><b>3</b></td><td><b>문서 작성실</b></td><td>사업계획·공문·결과보고를 오늘 마감할 때</td><td>화면 도구(6가지 문서 → Word)</td></tr>
+      <tr><td><b>4</b></td><td><b>지도점검 자체점검 체크리스트</b> (+ 준비 도구)</td><td>지도점검·현장실사·감사가 다가왔을 때</td><td>Word 1종 + 화면 도구</td></tr>
+      <tr><td><b>5</b></td><td><b>마음을 전하는 소통카드 24개</b></td><td>말보다 카드로 마음을 여는 첫 대화</td><td>PDF 4쪽</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="top5">
+
+    <article class="card" id="top1">
+      <span class="num" aria-hidden="true">1</span>
+      <h3>어르신 활동 60종 자료집</h3>
+      <p class="one">진행자 안내 1쪽 + 참여자 활동지 1쪽 × 60종. 큰 글씨, 프린트해서 바로 쓰는 활동지.</p>
+      <dl>
+        <dt>언제</dt><dd>내일 오전 프로그램이 갑자기 잡혔을 때 · 어르신 표정이 가라앉아 있을 때</dd>
+        <dt>무엇</dt><dd>6개 영역 × 10종(기억·이야기 / 집중·생각 / 손·몸 움직임 / 마음·표현 / 생활·선택 / 함께·소통) · 난이도 3단계 · 10~20분 · 화면 놀이 6종 연결</dd>
+        <dt>처음<br/>5분</dt><dd>
+          <ol>
+            <li>125쪽 PDF 6~7쪽 <b>memory-01 생활물건 짝맞추기</b>(10분, 편안하게)부터 연다.</li>
+            <li>"편안하게 · 10분" 조건의 활동 하나를 고른다(처음엔 기억·이야기 영역이 안전).</li>
+            <li>진행안 1쪽을 읽고 활동지 1쪽을 인쇄한다. 화면 놀이(짝맞추기 등)를 함께 띄우면 대화가 쉽게 열린다.</li>
+          </ol>
+        </dd>
+        <dt>팁</dt><dd>같은 영역에서 매주 1종씩 → 한 달 4~5종, 1년이면 60종. 활동실의 <b>월별 계획</b> 메뉴가 일정을 만들어 줍니다.</dd>
+      </dl>
+      <div class="pills">
+        <a class="pill" href="https://salpiso-care.ban810512.chatgpt.site/activity-studio/activity-pack.pdf" target="_blank" rel="noopener">125쪽 PDF 받기</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/activity-studio.html" target="_blank" rel="noopener">어르신 활동실</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/activity-guides/" target="_blank" rel="noopener">진행안 60종 목록</a>
+      </div>
+    </article>
+
+    <article class="card" id="top2">
+      <span class="num" aria-hidden="true">2</span>
+      <h3>초기상담 → 욕구조사 → 서비스 계획 세트</h3>
+      <p class="one">확인한 욕구가 목표 · 서비스 · 담당 · 점검일로 끊기지 않고 이어지는 사례관리 3종 세트.</p>
+      <dl>
+        <dt>언제</dt><dd>새 어르신이 의뢰되어 첫 방문·초기접수 기록을 써야 할 때 · 신입·실습생이 기록지 작성을 연습할 때</dd>
+        <dt>무엇</dt><dd><b>초기상담 기록지</b>(form-04) · <b>욕구조사표</b>(form-05) · <b>서비스 계획서</b>(form-06) Word 3종 + <b>초기상담 작성 예시와 빈 서식</b>(PDF 2쪽) + <b>새 작성 예시 3종</b>(가상 사례 A · 만 78세 · 산청군 금서면 독거)</dd>
+        <dt>처음<br/>5분</dt><dd>
+          <ol>
+            <li><b>예시-01 초기상담 기록지 작성예시 PDF</b>를 먼저 읽는다 — [본인 말]·[가족 말]과 [확인]·[관찰]·[판단]이 색으로 구분되어 있다.</li>
+            <li>같은 사례가 욕구조사표(12. 11.) → 서비스 계획서(12. 15.)로 어떻게 이어지는지 본다.</li>
+            <li>내 어르신 기록을 form-04 → form-05 → form-06 순서로 옮긴다. 서비스 계획서의 점검일을 세 날짜로 정해 둔다.</li>
+          </ol>
+        </dd>
+        <dt>원칙</dt><dd>① 말·확인·판단을 한 문단에 섞지 않기 ② 모르는 것은 ‘미확인’으로 ③ 긴급성 4문항을 기록보다 먼저 ④ 다음 행동에는 누가·무엇을·언제까지</dd>
+      </dl>
+      <div class="pills">
+        <a class="pill" href="files/예시-01-초기상담-기록지-작성예시.pdf" target="_blank" rel="noopener">예시 1 PDF</a>
+        <a class="pill alt" href="files/예시-02-욕구조사표-작성예시.pdf" target="_blank" rel="noopener">예시 2 PDF</a>
+        <a class="pill alt" href="files/예시-03-서비스-계획서-작성예시.pdf" target="_blank" rel="noopener">예시 3 PDF</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/practice-library.html" target="_blank" rel="noopener">실무자료실</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/education/intake-example-and-form.pdf" target="_blank" rel="noopener">초기상담 예시 PDF</a>
+      </div>
+    </article>
+
+    <article class="card" id="top3">
+      <span class="num" aria-hidden="true">3</span>
+      <h3>문서 작성실</h3>
+      <p class="one">칸에 내용만 넣으면 6가지 문서가 Word · TXT · 인쇄(PDF)로 나오는 화면 도구.</p>
+      <dl>
+        <dt>언제</dt><dd>사업계획서 · 공모사업 신청서 · 공문 · 보도자료 · 프로그램 운영안 · 결과보고서를 마감 전날 밤에 써야 할 때</dd>
+        <dt>무엇</dt><dd>6가지 문서 + 문서별 예시 샘플 10종. 함께 쓰는 도구: 프로포절 설계 · 프로포절 모의 심의 · 사업 데이터 분석 · 직원교육 강의 설계</dd>
+        <dt>처음<br/>5분</dt><dd>
+          <ol>
+            <li>문서 작성실에서 <b>사업계획서</b>를 고른다.</li>
+            <li>"예시 보기"로 형식을 익힌 뒤 내 사업 내용을 입력한다.</li>
+            <li><b>Word 내려받기</b>로 받아 기관 양식(로고·결재선)에 맞춰 다듬는다. 공문은 <b>공문서</b>에서 수신처·제목·붙임만 바꿔 쓴다.</li>
+          </ol>
+        </dd>
+        <dt>주의</dt><dd>금액·인원·실적은 기관 실제 자료로 확인 후 기입, 초안은 담당자가 검토·결재. 입력 내용은 저장되지 않으니 꼭 Word·PDF로 보관.</dd>
+      </dl>
+      <div class="pills">
+        <a class="pill" href="https://salpiso-care.ban810512.chatgpt.site/practice-desk.html" target="_blank" rel="noopener">문서 작성실 열기</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/practice-center.html?field=elder#proposal" target="_blank" rel="noopener">프로포절 설계</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/practice-center.html?field=elder#teaching" target="_blank" rel="noopener">직원교육 강의 설계</a>
+      </div>
+    </article>
+
+    <article class="card" id="top4">
+      <span class="num" aria-hidden="true">4</span>
+      <h3>지도점검 자체점검 체크리스트 (+ 준비 도구)</h3>
+      <p class="one">"어디에 뭐가 있는지"를 항목별로 정리해 두는 자체점검표와 준비 도구.</p>
+      <dl>
+        <dt>언제</dt><dd>지도점검 · 현장실사 · 감사가 다가왔을 때 · 서류철을 한 시간 안에 훑고 싶을 때</dd>
+        <dt>무엇</dt><dd><b>지도점검 자체점검 체크리스트</b>(form-11) · <b>감사·지도점검 준비</b>(화면 도구: 증빙 위치·보완 조치·담당·기한 → Word) · 함께: 정책·운영규정 비교 · 프로포절 모의 심의 · 사업 데이터 분석</dd>
+        <dt>처음<br/>5분</dt><dd>
+          <ol>
+            <li>form-11 체크리스트로 서류철을 훑으며 빠진 항목에 표시한다.</li>
+            <li>감사·지도점검 준비 도구에 항목별 <b>증빙 위치</b>와 <b>보완 조치</b>를 적는다.</li>
+            <li><b>담당 · 기한</b>을 적어 Word로 내려받아 부서 회의에서 확정한다.</li>
+          </ol>
+        </dd>
+        <dt>주의</dt><dd>참고 목록입니다. 실제 지도점검 기준은 시·군·사업 지침의 점검표를 따릅니다.</dd>
+      </dl>
+      <div class="pills">
+        <a class="pill" href="https://salpiso-care.ban810512.chatgpt.site/templates/form-11.docx" target="_blank" rel="noopener">체크리스트 Word</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/practice-center.html?field=elder#audit" target="_blank" rel="noopener">감사·지도점검 준비</a>
+      </div>
+    </article>
+
+    <article class="card" id="top5">
+      <span class="num" aria-hidden="true">5</span>
+      <h3>마음을 전하는 소통카드 24개</h3>
+      <p class="one">지금 마음 · 필요한 도움 · 하루 일과를 가리키거나 골라 표현하는 큰 카드 24개(4쪽).</p>
+      <dl>
+        <dt>언제</dt><dd>말로 표현하기 어려운 어르신과 첫 대화를 열 때 · 첫 방문·초기상담의 첫 5분</dd>
+        <dt>무엇</dt><dd>지금 마음 / 필요한 도움 / 하루 일과 카드 24개, 점선을 따라 잘라 사용, PDF 4쪽</dd>
+        <dt>처음<br/>5분</dt><dd>
+          <ol>
+            <li>4쪽을 인쇄해 점선을 따라 자른다.</li>
+            <li>책상에 6~8장만 펼치고 "오늘 마음에 가까운 것 하나 골라 주세요"라고 묻는다.</li>
+            <li>나온 카드로 "왜 그런 마음이 들었을까요?"를 이어 묻고, 내용을 초기상담 기록지 [본인 말] 칸에 담는다.</li>
+          </ol>
+        </dd>
+        <dt>팁</dt><dd>활동지 <b>expression-01 오늘의 마음날씨</b>와 함께 쓰면 활동과 대화가 자연스럽게 연결됩니다.</dd>
+      </dl>
+      <div class="pills">
+        <a class="pill" href="https://salpiso-care.ban810512.chatgpt.site/activity-studio/communication-cards.pdf" target="_blank" rel="noopener">소통카드 PDF 받기</a>
+        <a class="pill alt" href="https://salpiso-care.ban810512.chatgpt.site/activity-studio.html" target="_blank" rel="noopener">어르신 활동실</a>
+      </div>
+    </article>
+  </div>
+
+  <h2>처음 한 주, 이렇게 쓰면 됩니다</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>날</th><th>할 일</th><th>쓰는 자료</th></tr></thead>
+    <tbody>
+      <tr><td><b>1일</b></td><td>"편안하게 · 10분" 활동 1종을 골라 인쇄하고 프로그램 진행</td><td>어르신 활동 60종 (memory-01)</td></tr>
+      <tr><td><b>2일</b></td><td>초기상담 예시 PDF를 읽고, 초기상담 기록지로 첫 상담 기록</td><td>form-04 + 예시-01</td></tr>
+      <tr><td><b>3일</b></td><td>진행할 사업의 계획서·운영안 1건을 문서 작성실에서 작성</td><td>문서 작성실</td></tr>
+      <tr><td><b>4일</b></td><td>지도점검 체크리스트로 내 서류철을 한 시간 점검</td><td>form-11 + 감사·지도점검 준비</td></tr>
+      <tr><td><b>5일</b></td><td>소통카드를 인쇄해 두고, 욕구조사표·서비스 계획서로 목표·점검일 연결</td><td>소통카드 · form-05 · form-06</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>상황별 바로가기 (3초 검색)</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>지금 상황</th><th>바로 쓰는 자료</th></tr></thead>
+    <tbody>
+      <tr><td>"내일 오전 프로그램 뭐 하지?"</td><td>어르신 활동 60종 → memory-01 생활물건 짝맞추기 (6~7쪽)</td></tr>
+      <tr><td>"새 어르신 첫 방문 기록을 써야 해"</td><td>초기상담 기록지(form-04) + 예시-01 초기상담 기록지 작성예시</td></tr>
+      <tr><td>"사업계획서·공문 마감이 오늘"</td><td>문서 작성실 (practice-desk.html)</td></tr>
+      <tr><td>"지도점검·현장실사가 다음 주"</td><td>자체점검 체크리스트(form-11) + 감사·지도점검 준비(#audit)</td></tr>
+      <tr><td>"어르신이 말을 잘 안 하실 때"</td><td>마음을 전하는 소통카드 24개</td></tr>
+      <tr><td>"직원 교육 20분 해야 해"</td><td>직원교육 강의 설계 (#teaching)</td></tr>
+      <tr><td>"공모사업에 도전해 볼까"</td><td>프로포절 설계(#proposal) · 모의 심의(#review)</td></tr>
+      <tr><td>"월별 실적 정리해야 해"</td><td>사업 데이터 분석(#data) · 월간 실적보고서(form-12)</td></tr>
+      <tr><td>"기관 홍보 글·릴스 대본"</td><td>기관 홍보문 작성(#promotion)</td></tr>
+      <tr><td>"사례회의록 써야 해"</td><td>사례회의록(form-07) · 사례 슈퍼비전(#cases)</td></tr>
+      <tr><td>"사업 끝나고 결과보고서"</td><td>사업 결과보고서(form-03) · 문서 작성실</td></tr>
+      <tr><td>"결산·월간 보고"</td><td>월간 실적보고서(form-12) · 사업 데이터 분석(#data)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>TOP 5 다음에 있는 것들</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>실무서식 (Word)</h3>
+      <ul>
+        <li>사업계획서 표준서식(form-02) · 사업 결과보고서(form-03)</li>
+        <li>사례회의록(form-07) · 프로그램 계획서(form-08) · 진행일지(form-09)</li>
+        <li>운영위원회 회의자료 표준틀(form-10) · 월간 실적보고서(form-12)</li>
+        <li>공문 작성 표준서식(form-13)</li>
+        <li>어르신 활동 Word 4종(달력 활동·장보기 계산·마음 날씨·스마트폰 안전사용)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>어르신 활동 · 화면 놀이</h3>
+      <ul>
+        <li>인지활동 워크북 4종: 봄 · 그림 낱말 퍼즐 · 숫자·색칠놀이 · 생활 기억·순서</li>
+        <li>낙상예방 기초체조 · 스마트폰 안전사용 (Word)</li>
+        <li>화면 놀이 6종: 짝맞추기 · 낱말 찾기 · 모양 분류 · 장바구니 계산 · 하루 순서 정하기 · 우리 이야기 빙고</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>실무 도구 9종</h3>
+      <ul>
+        <li>현장 대표 사례 읽기 · 사례 슈퍼비전 · 직원교육 강의 설계</li>
+        <li>프로포절 설계 · 사업 데이터 분석 · 프로포절 모의 심의</li>
+        <li>감사·지도점검 준비 · 기관 홍보문 작성 · 정책·운영규정 비교</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>센터 안내</h3>
+      <ul>
+        <li>산청군 통합돌봄 안내문 · 일상돌봄 비용 안내표</li>
+        <li>재가노인지원서비스 · 경남형 통합돌봄 안내</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>꼭 알아 둘 것 — 자주 하는 실수 5가지</h2>
+  <ol class="notes">
+    <li><b>서식은 정답지가 아니라 틀입니다.</b> 기관 기록 규정과 지자체·사업 법정 양식이 우선입니다. (통합돌봄 법정 "개인별지원계획"은 지자체가 수립하는 공식 절차이며, 살피소 서비스 계획서는 기관 내부 사례관리 참고서식입니다.)</li>
+    <li><b>개인정보</b> — 주민등록번호 전체, 불필요한 진단명·민감정보는 기록하지 않습니다. 교육용 예시는 모두 가상 사례이며 실제 인물·기관 사례가 아닙니다.</li>
+    <li><b>확인하지 않은 것은 ‘미확인’으로</b> 남기고 단정하지 않습니다. [본인 말]·[가족 말]과 [확인]·[관찰]을 구분해 적습니다.</li>
+    <li><b>Word(.docx)는 한글에서 열면 표 간격이 조금 밀릴 수 있습니다.</b> 최종본은 PDF 인쇄본으로 확인하고, 기관 양식에 맞게 고쳐 쓰세요.</li>
+    <li><b>화면 도구는 입력 내용을 저장하지 않습니다.</b> 작업이 끝나면 Word·PDF로 내려받아 보관하세요. 공개 페이지라 로그인 없이 쓸 수 있습니다.</li>
+  </ol>
+
+  <h2>작성 예시 3종 (새로 만든 자료)</h2>
+  <p class="lead" style="font-size:.94rem">가상의 독거 어르신(만 78세, 산청군 금서면) 사례로 초기상담(12. 8.) → 욕구조사(12. 11.) → 서비스 계획(12. 15.)을 이어서 작성한 예시입니다. 모든 인물·지역·내용은 교육용 가상 사례이며 개인정보가 없습니다.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>예시 1 · 초기상담 기록지 작성예시</h3>
+      <p style="font-size:.86rem;color:var(--muted);margin:0 0 8px">2026. 12. 8. · 원본 서식 form-04 · [본인 말]·[가족 말]과 [확인]·[관찰]·[판단] 구분</p>
+      <div class="pills">
+        <a class="pill" href="files/예시-01-초기상담-기록지-작성예시.pdf" target="_blank" rel="noopener">PDF 보기</a>
+        <a class="pill alt" href="files/예시-01-초기상담-기록지-작성예시.docx" download>Word 받기</a>
+        <a class="pill alt" href="files/예시-01-초기상담-기록지-작성예시.md" target="_blank" rel="noopener">MD</a>
+      </div>
+    </div>
+    <div class="box">
+      <h3>예시 2 · 욕구조사표 작성예시</h3>
+      <p style="font-size:.86rem;color:var(--muted);margin:0 0 8px">2026. 12. 11. · 원본 서식 form-05 · 10개 영역의 어려움/욕구와 강점·가능 자원 · 우선순위 3</p>
+      <div class="pills">
+        <a class="pill" href="files/예시-02-욕구조사표-작성예시.pdf" target="_blank" rel="noopener">PDF 보기</a>
+        <a class="pill alt" href="files/예시-02-욕구조사표-작성예시.docx" download>Word 받기</a>
+        <a class="pill alt" href="files/예시-02-욕구조사표-작성예시.md" target="_blank" rel="noopener">MD</a>
+      </div>
+    </div>
+    <div class="box">
+      <h3>예시 3 · 서비스 계획서 작성예시</h3>
+      <p style="font-size:.86rem;color:var(--muted);margin:0 0 8px">2026. 12. 15. · 원본 서식 form-06 · 목표 → 서비스 → 담당 → 점검일(1. 12. / 1. 19. / 1. 26.) 연결</p>
+      <div class="pills">
+        <a class="pill" href="files/예시-03-서비스-계획서-작성예시.pdf" target="_blank" rel="noopener">PDF 보기</a>
+        <a class="pill alt" href="files/예시-03-서비스-계획서-작성예시.docx" download>Word 받기</a>
+        <a class="pill alt" href="files/예시-03-서비스-계획서-작성예시.md" target="_blank" rel="noopener">MD</a>
+      </div>
+    </div>
+    <div class="box">
+      <h3>이 가이드 내려받기</h3>
+      <p style="font-size:.86rem;color:var(--muted);margin:0 0 8px">인쇄용 PDF(2쪽) · 마크다운 · 카드 이미지(1080×1350)</p>
+      <div class="pills">
+        <a class="pill" href="files/살피소-실무자-TOP5-가이드.pdf" target="_blank" rel="noopener">가이드 PDF</a>
+        <a class="pill alt" href="files/살피소-실무자-TOP5-가이드.md" target="_blank" rel="noopener">MD</a>
+        <a class="pill alt" href="files/살피소-실무자-TOP5-카드.png" target="_blank" rel="noopener">카드 PNG</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>산청인애노인통합지원센터 · 살피소</strong>
+    <p>경남 산청군 산청읍 산청대로1381번길 17 · 돌봄 상담 055-973-8642 · 보건복지상담센터 129</p>
+    <p>살피소 실무자료실: <a href="https://salpiso-care.ban810512.chatgpt.site/practice-library.html" target="_blank" rel="noopener">salpiso-care.ban810512.chatgpt.site/practice-library.html</a> · 자체 블로그: <a href="https://ban810512-netizen.github.io/inae1/" target="_blank" rel="noopener">ban810512-netizen.github.io/inae1</a></p>
+    <p>살피소가 자체 제작한 참고자료이며 법정·지자체 지정서식을 대체하지 않습니다. · 기준일 2026. 12. 20.</p>
+  </div>
+</footer>
+
+</body>
+</html>
