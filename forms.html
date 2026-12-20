@@ -1,183 +1,297 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#163A2A" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="살피소" />
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="assets/icon-192.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-<meta name="description" content="살피소 자료실 — 어르신 활동 60종·실무자료실 35종·실무자 TOP 5 가이드와 작성 예시 3종, 그리고 장애인거주시설 표준서식 60종(Word·PDF)을 한곳에서 내려받는 통합 자료실입니다." />
-<title>살피소 자료실 — 어르신·실무 95종 + 장애인거주시설 표준서식 60종</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<style>
-/* ─────────────────────────────────────────────────────────────
-   살피소 자료실 (forms.html) — index.html 디자인 토큰 이어받기
-   바탕 #FFFFFF · 웜오프화이트 #F8F9FA · 글씨 #1E293B
-   포인트 딥그린 #1B4332 / #2D6A4F · Pretendard · 모바일 390px 최적화
-   ───────────────────────────────────────────────────────────── */
-:root{
-  color-scheme:light;
-  --bg:#FFFFFF; --surface:#F8F9FA; --surface-2:#F1F5F9;
-  --ink:#1E293B; --ink-soft:#475569; --muted:#64748B;
-  --green:#1B4332; --green-deep:#163A2A; --green-2:#2D6A4F;
-  --green-soft:#E9F1EC; --green-line:#C7DCCF;
-  --line:#E5E9EF; --line-strong:#CBD5E1;
-  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
-  --shadow-md:0 2px 4px rgba(15,23,42,.04), 0 18px 36px -22px rgba(15,23,42,.28);
-  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;word-break:keep-all}
-img{max-width:100%;display:block}
-a{color:var(--green-2)}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
-.wrap{width:min(920px,calc(100% - 48px));margin-inline:auto;min-width:0}
-@media (max-width:640px){ .wrap{width:calc(100% - 40px)} }
-.skip{position:absolute;left:-9999px;top:0;background:var(--green);color:#fff;padding:12px 18px;border-radius:0 0 12px 0;z-index:100;font-weight:700}
-.skip:focus{left:0}
+<!DOCTYPE html><html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
 
-/* ── 상단 바: ← 살피소 홈으로 ── */
-.site-head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
-.head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:2px}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;font-size:.92rem;letter-spacing:-.02em;white-space:nowrap}
-.back:hover{border-color:var(--green-line);background:var(--green-soft);color:var(--green)}
-.head-brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-width:0}
-.head-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;font-weight:800;font-size:.95rem;line-height:1;flex:none}
-.head-word{font-weight:800;font-size:1rem;letter-spacing:-.025em;white-space:nowrap}
+:root { color-scheme: light; --bg: #FFFFFF; --surface: #F8F9FA; --surface-2: #F1F5F9; --ink: #1E293B; --ink-soft: #475569; --muted: #64748B; --green: #1B4332; --green-deep: #163A2A; --green-2: #2D6A4F; --green-soft: #E9F1EC; --green-line: #C7DCCF; --line: #E5E9EF; --line-strong: #CBD5E1; --shadow-sm: 0 1px 2px rgba(15,23,42,.04); --shadow-md: 0 2px 4px rgba(15,23,42,.04), 0 18px 36px -22px rgba(15,23,42,.28); --sans: 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; }
 
-/* ── 히어로 ── */
-.hero{padding:20px 0 4px}
-.kicker{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:4px 10px;border-radius:999px;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:-.01em}
-h1{margin:0 0 8px;font-weight:800;font-size:clamp(1.7rem,1.25rem + 2vw,2.35rem);line-height:1.2;letter-spacing:-.035em;color:var(--green-deep)}
-.lead{margin:0;color:var(--ink-soft);font-size:.96rem;line-height:1.65;font-weight:500}
-.lead b{color:var(--ink);font-weight:800}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.jump a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid var(--green-line);background:#fff;color:var(--green);text-decoration:none;font-weight:800;font-size:.86rem;letter-spacing:-.02em}
-.jump a:hover{background:var(--green-soft)}
-.jump .n{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:.7rem;font-weight:800;line-height:1}
+*, ::before, ::after { box-sizing: border-box; }
 
-/* ── 섹션 제목 ── */
-section{padding-top:26px}
-section[id]{scroll-margin-top:58px}
-.sec-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px}
-.sec-no{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-top:3px;border-radius:10px;background:var(--green);color:#fff;font-weight:800;font-size:.92rem;line-height:1}
-.sec-title{margin:0;font-weight:800;font-size:1.24rem;line-height:1.3;letter-spacing:-.03em;color:var(--green-deep)}
-.sec-sub{margin:2px 0 0;color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.45}
+html { text-size-adjust: 100%; scroll-behavior: smooth; }
 
-/* ── ① 노인·재가 자료실 카드 2장 ── */
-.hub-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
-.hub-card{display:grid;grid-template-columns:54px minmax(0,1fr) 38px;align-items:center;gap:12px;padding:14px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.hub-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--green-line)}
-.hub-ico{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green);font-weight:800;font-size:1.02rem;line-height:1.05;letter-spacing:-.03em;text-align:center}
-.hub-ico small{display:block;font-size:.62rem;font-weight:800;letter-spacing:-.01em;color:var(--green-2)}
-.hub-name{display:block;font-weight:800;font-size:1.08rem;line-height:1.3;letter-spacing:-.025em;color:var(--ink)}
-.hub-desc{display:block;margin-top:2px;color:var(--ink-soft);font-size:.85rem;font-weight:600;line-height:1.45}
-.hub-arrow{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-size:.9rem;line-height:1}
-@media (min-width:640px){
-  .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .hub-card{grid-template-columns:58px minmax(0,1fr) 40px;padding:16px}
+body { margin: 0px; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; overflow-x: clip; word-break: keep-all; }
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--green-2); }
+
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+
+.wrap { width: min(920px, 100% - 48px); margin-inline: auto; min-width: 0px; }
+
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 40px); }
 }
 
-/* ── 실무자 TOP 5 가이드 · 예시 3종 ── */
-.top5-box{margin-top:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
-.top5-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 11px}
-.top5-head h3{margin:0;font-weight:800;font-size:1rem;letter-spacing:-.025em;color:var(--green-deep)}
-.top5-head p{margin:2px 0 0;color:var(--muted);font-size:.8rem;font-weight:600;line-height:1.4}
-.top5-go{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:.82rem;white-space:nowrap}
-.top5-go:hover{filter:brightness(1.12)}
-.mini-list{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
-.mini-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:9px 15px;background:#fff}
-.mini-name{font-weight:700;font-size:.87rem;color:var(--ink);line-height:1.4}
-.mini-name small{display:block;color:var(--muted);font-weight:600;font-size:.74rem;letter-spacing:-.01em}
-.mini-btns{display:flex;gap:6px;flex:none}
-.mini-btn{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:4px 10px;border-radius:9px;border:1px solid var(--green-line);background:var(--green-soft);color:var(--green);text-decoration:none;font-weight:800;font-size:.78rem;white-space:nowrap}
-.mini-btn:hover{background:#dcebe2}
-.mini-btn.solid{background:var(--green);border-color:var(--green);color:#fff}
-.mini-btn.solid:hover{filter:brightness(1.12)}
+.skip { position: absolute; left: -9999px; top: 0px; background: var(--green); color: rgb(255, 255, 255); padding: 12px 18px; border-radius: 0px 0px 12px; z-index: 100; font-weight: 700; }
 
-/* ── ② 거주시설 서식: 한눈에 내려받기 박스 ── */
-.badge-line{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
-.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line-strong);color:var(--ink-soft);font-size:.74rem;font-weight:700;letter-spacing:-.01em}
-.dl-top{border-radius:20px;padding:15px;background:linear-gradient(160deg,var(--green-deep) 0%,var(--green) 58%,var(--green-2) 100%);color:#fff;box-shadow:var(--shadow-md)}
-.dl-top-title{margin:0 0 10px;font-size:.92rem;font-weight:800;letter-spacing:-.02em;color:#D8F3DC}
-.dl-btns{display:grid;gap:8px}
-.dl-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 14px;border-radius:14px;text-decoration:none;font-weight:800;font-size:.95rem;line-height:1.3;letter-spacing:-.02em}
-.dl-btn small{display:block;font-size:.74rem;font-weight:600;opacity:.82;letter-spacing:-.01em}
-.dl-btn .go{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:.85rem;line-height:1}
-.dl-btn.primary{background:#fff;color:var(--green-deep)}
-.dl-btn.primary .go{background:var(--green);color:#fff}
-.dl-btn.secondary{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.42);color:#fff}
-.dl-btn.secondary .go{background:rgba(255,255,255,.18);color:#fff}
-.dl-btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
-.dl-small{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.dl-chip{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem}
-.dl-chip:hover{background:rgba(255,255,255,.24)}
+.skip:focus { left: 0px; }
 
-/* ── 7대 분야 아코디언 ── */
-.areas{display:grid;gap:9px;margin-top:12px}
-.area{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
-.area[open]{border-color:var(--green-line);box-shadow:var(--shadow-md)}
-.area-head{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 13px;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.area-head::-webkit-details-marker{display:none}
-.area-num{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:var(--green-soft);color:var(--green);font-weight:800;font-size:.88rem;letter-spacing:-.02em}
-.area[open] .area-num{background:var(--green);color:#fff}
-.area-name{flex:1;min-width:0;font-weight:800;font-size:1.02rem;line-height:1.3;letter-spacing:-.025em;color:var(--ink)}
-.area-count{flex:none;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:.74rem;font-weight:800}
-.area-chev{flex:none;width:24px;text-align:center;color:var(--muted);font-size:.85rem;transition:transform .2s ease}
-.area[open] .area-chev{transform:rotate(180deg)}
-.form-list{list-style:none;margin:0;padding:0 11px 11px;border-top:1px solid var(--line)}
-.form-item{display:flex;flex-direction:column;gap:8px;padding:12px 3px 11px;border-bottom:1px dashed var(--line)}
-.form-item:last-child{border-bottom:0;padding-bottom:2px}
-.form-info{display:flex;gap:9px;min-width:0}
-.form-no{flex:none;display:grid;place-items:center;width:27px;height:27px;margin-top:1px;border-radius:8px;background:var(--surface-2);color:var(--ink-soft);font-size:.74rem;font-weight:800;line-height:1}
-.form-text{min-width:0}
-.form-title{margin:0;font-weight:800;font-size:.97rem;line-height:1.35;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
-.form-meta{margin:3px 0 0;font-size:.8rem;line-height:1.45;color:var(--ink-soft);font-weight:500}
-.form-when{display:block;font-weight:800;color:var(--green-2);font-size:.78rem}
-.form-desc{display:block}
-.form-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-left:36px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 10px;border-radius:11px;text-decoration:none;font-weight:800;font-size:.86rem;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
-.btn-ico{display:grid;place-items:center;width:19px;height:19px;border-radius:6px;font-size:.68rem;font-weight:800;line-height:1}
-.btn-doc{background:var(--green);color:#fff}
-.btn-doc .btn-ico{background:rgba(255,255,255,.2);color:#fff}
-.btn-doc:hover{background:var(--green-2)}
-.btn-pdf{background:#fff;border:1px solid var(--green-line);color:var(--green)}
-.btn-pdf .btn-ico{background:var(--green-soft);color:var(--green)}
-.btn-pdf:hover{background:var(--green-soft)}
-@media (min-width:640px){
-  .area-head{padding:12px 16px}
-  .form-list{padding:0 15px 12px}
-  .form-item{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:13px 3px}
-  .form-btns{flex:none;display:flex;padding-left:0}
-  .btn{min-height:40px;padding:6px 13px}
+.site-head { position: sticky; top: 0px; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: saturate(1.5) blur(14px); border-bottom: 1px solid var(--line); }
+
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding-top: calc(2px + env(safe-area-inset-top)); padding-bottom: 2px; }
+
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0px 12px 0px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); text-decoration: none; font-weight: 800; font-size: 0.92rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.back:hover { border-color: var(--green-line); background: var(--green-soft); color: var(--green); }
+
+.head-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; min-width: 0px; }
+
+.head-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--green); color: rgb(255, 255, 255); font-weight: 800; font-size: 0.95rem; line-height: 1; flex: 0 0 auto; }
+
+.head-word { font-weight: 800; font-size: 1rem; letter-spacing: -0.025em; white-space: nowrap; }
+
+.hero { padding: 20px 0px 4px; }
+
+.kicker { display: inline-flex; align-items: center; gap: 6px; margin: 0px 0px 6px; padding: 4px 10px; border-radius: 999px; background: var(--green-soft); border: 1px solid var(--green-line); color: var(--green); font-size: 0.78rem; font-weight: 800; letter-spacing: -0.01em; }
+
+h1 { margin: 0px 0px 8px; font-weight: 800; font-size: clamp(1.7rem, 1.25rem + 2vw, 2.35rem); line-height: 1.2; letter-spacing: -0.035em; color: var(--green-deep); }
+
+.lead { margin: 0px; color: var(--ink-soft); font-size: 0.96rem; line-height: 1.65; font-weight: 500; }
+
+.lead b { color: var(--ink); font-weight: 800; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0px 0px; }
+
+.jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--green-line); background: rgb(255, 255, 255); color: var(--green); text-decoration: none; font-weight: 800; font-size: 0.86rem; letter-spacing: -0.02em; }
+
+.jump a:hover { background: var(--green-soft); }
+
+.jump .n { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: rgb(255, 255, 255); font-size: 0.7rem; font-weight: 800; line-height: 1; }
+
+section { padding-top: 26px; }
+
+section[id] { scroll-margin-top: 58px; }
+
+.sec-head { display: flex; align-items: flex-start; gap: 10px; margin: 0px 0px 12px; }
+
+.sec-no { display: grid; place-items: center; flex: 0 0 auto; width: 30px; height: 30px; margin-top: 3px; border-radius: 10px; background: var(--green); color: rgb(255, 255, 255); font-weight: 800; font-size: 0.92rem; line-height: 1; }
+
+.sec-title { margin: 0px; font-weight: 800; font-size: 1.24rem; line-height: 1.3; letter-spacing: -0.03em; color: var(--green-deep); }
+
+.sec-sub { margin: 2px 0px 0px; color: var(--muted); font-size: 0.84rem; font-weight: 600; line-height: 1.45; }
+
+.hub-grid { display: grid; grid-template-columns: minmax(0px, 1fr); gap: 9px; }
+
+.hub-card { display: grid; grid-template-columns: 54px minmax(0px, 1fr) 38px; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: rgb(255, 255, 255); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+
+.hub-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--green-line); }
+
+.hub-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: var(--green-soft); border: 1px solid var(--green-line); color: var(--green); font-weight: 800; font-size: 1.02rem; line-height: 1.05; letter-spacing: -0.03em; text-align: center; }
+
+.hub-ico small { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: -0.01em; color: var(--green-2); }
+
+.hub-name { display: block; font-weight: 800; font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); }
+
+.hub-desc { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; line-height: 1.45; }
+
+.hub-arrow { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: rgb(255, 255, 255); font-size: 0.9rem; line-height: 1; }
+
+@media (min-width: 640px) {
+  .hub-grid { grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px; }
+  .hub-card { grid-template-columns: 58px minmax(0px, 1fr) 40px; padding: 16px; }
 }
 
-/* ── 안내 박스 · 바닥글 ── */
-.note{margin-top:16px;padding:13px 15px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);font-size:.84rem;line-height:1.6}
-.note b{color:var(--green-deep)}
-.site-foot{border-top:1px solid var(--line);background:var(--surface);margin-top:28px;padding:16px 0 calc(22px + env(safe-area-inset-bottom));color:var(--muted);font-size:.78rem;line-height:1.7}
-.site-foot strong{display:block;color:var(--ink);font-weight:800;font-size:.9rem;letter-spacing:-.025em;margin-bottom:1px}
-.site-foot a{color:var(--ink-soft);text-decoration:none;font-weight:700}
-.site-foot p{margin:0}
-.site-foot .nowrap{white-space:nowrap}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+.top5-box { margin-top: 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; }
+
+.top5-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px 11px; }
+
+.top5-head h3 { margin: 0px; font-weight: 800; font-size: 1rem; letter-spacing: -0.025em; color: var(--green-deep); }
+
+.top5-head p { margin: 2px 0px 0px; color: var(--muted); font-size: 0.8rem; font-weight: 600; line-height: 1.4; }
+
+.top5-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--green); color: rgb(255, 255, 255); text-decoration: none; font-weight: 800; font-size: 0.82rem; white-space: nowrap; }
+
+.top5-go:hover { filter: brightness(1.12); }
+
+.mini-list { display: grid; gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+
+.mini-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 9px 15px; background: rgb(255, 255, 255); }
+
+.mini-name { font-weight: 700; font-size: 0.87rem; color: var(--ink); line-height: 1.4; }
+
+.mini-name small { display: block; color: var(--muted); font-weight: 600; font-size: 0.74rem; letter-spacing: -0.01em; }
+
+.mini-btns { display: flex; gap: 6px; flex: 0 0 auto; }
+
+.mini-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 4px 10px; border-radius: 9px; border: 1px solid var(--green-line); background: var(--green-soft); color: var(--green); text-decoration: none; font-weight: 800; font-size: 0.78rem; white-space: nowrap; }
+
+.mini-btn:hover { background: rgb(220, 235, 226); }
+
+.mini-btn.solid { background: var(--green); border-color: var(--green); color: rgb(255, 255, 255); }
+
+.mini-btn.solid:hover { filter: brightness(1.12); }
+
+.badge-line { display: flex; flex-wrap: wrap; gap: 5px; margin: 0px 0px 10px; }
+
+.badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid var(--line-strong); color: var(--ink-soft); font-size: 0.74rem; font-weight: 700; letter-spacing: -0.01em; }
+
+.dl-top { border-radius: 20px; padding: 15px; background: linear-gradient(160deg,var(--green-deep) 0%,var(--green) 58%,var(--green-2) 100%); color: rgb(255, 255, 255); box-shadow: var(--shadow-md); }
+
+.dl-top-title { margin: 0px 0px 10px; font-size: 0.92rem; font-weight: 800; letter-spacing: -0.02em; color: rgb(216, 243, 220); }
+
+.dl-btns { display: grid; gap: 8px; }
+
+.dl-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 0.95rem; line-height: 1.3; letter-spacing: -0.02em; }
+
+.dl-btn small { display: block; font-size: 0.74rem; font-weight: 600; opacity: 0.82; letter-spacing: -0.01em; }
+
+.dl-btn .go { flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 0.85rem; line-height: 1; }
+
+.dl-btn.primary { background: rgb(255, 255, 255); color: var(--green-deep); }
+
+.dl-btn.primary .go { background: var(--green); color: rgb(255, 255, 255); }
+
+.dl-btn.secondary { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.42); color: rgb(255, 255, 255); }
+
+.dl-btn.secondary .go { background: rgba(255, 255, 255, 0.18); color: rgb(255, 255, 255); }
+
+.dl-btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
+
+.dl-small { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.dl-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); color: rgb(255, 255, 255); text-decoration: none; font-weight: 700; font-size: 0.82rem; }
+
+.dl-chip:hover { background: rgba(255, 255, 255, 0.24); }
+
+.areas { display: grid; gap: 9px; margin-top: 12px; }
+
+.area { border: 1px solid var(--line); border-radius: 18px; background: rgb(255, 255, 255); box-shadow: var(--shadow-sm); overflow: hidden; }
+
+.area[open] { border-color: var(--green-line); box-shadow: var(--shadow-md); }
+
+.area-head { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 13px; cursor: pointer; list-style: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+.area-head::-webkit-details-marker { display: none; }
+
+.area-num { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 11px; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 0.88rem; letter-spacing: -0.02em; }
+
+.area[open] .area-num { background: var(--green); color: rgb(255, 255, 255); }
+
+.area-name { flex: 1 1 0%; min-width: 0px; font-weight: 800; font-size: 1.02rem; line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); }
+
+.area-count { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 0.74rem; font-weight: 800; }
+
+.area-chev { flex: 0 0 auto; width: 24px; text-align: center; color: var(--muted); font-size: 0.85rem; transition: transform 0.2s; }
+
+.area[open] .area-chev { transform: rotate(180deg); }
+
+.form-list { list-style: none; margin: 0px; padding: 0px 11px 11px; border-top: 1px solid var(--line); }
+
+.form-item { display: flex; flex-direction: column; gap: 8px; padding: 12px 3px 11px; border-bottom: 1px dashed var(--line); }
+
+.form-item:last-child { border-bottom: 0px; padding-bottom: 2px; }
+
+.form-info { display: flex; gap: 9px; min-width: 0px; }
+
+.form-no { flex: 0 0 auto; display: grid; place-items: center; width: 27px; height: 27px; margin-top: 1px; border-radius: 8px; background: var(--surface-2); color: var(--ink-soft); font-size: 0.74rem; font-weight: 800; line-height: 1; }
+
+.form-text { min-width: 0px; }
+
+.form-title { margin: 0px; font-weight: 800; font-size: 0.97rem; line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; }
+
+.form-meta { margin: 3px 0px 0px; font-size: 0.8rem; line-height: 1.45; color: var(--ink-soft); font-weight: 500; }
+
+.form-when { display: block; font-weight: 800; color: var(--green-2); font-size: 0.78rem; }
+
+.form-desc { display: block; }
+
+.form-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding-left: 36px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 7px 10px; border-radius: 11px; text-decoration: none; font-weight: 800; font-size: 0.86rem; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+
+.btn-ico { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 6px; font-size: 0.68rem; font-weight: 800; line-height: 1; }
+
+.btn-doc { background: var(--green); color: rgb(255, 255, 255); }
+
+.btn-doc .btn-ico { background: rgba(255, 255, 255, 0.2); color: rgb(255, 255, 255); }
+
+.btn-doc:hover { background: var(--green-2); }
+
+.btn-pdf { background: rgb(255, 255, 255); border: 1px solid var(--green-line); color: var(--green); }
+
+.btn-pdf .btn-ico { background: var(--green-soft); color: var(--green); }
+
+.btn-pdf:hover { background: var(--green-soft); }
+
+@media (min-width: 640px) {
+  .area-head { padding: 12px 16px; }
+  .form-list { padding: 0px 15px 12px; }
+  .form-item { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 3px; }
+  .form-btns { flex: 0 0 auto; display: flex; padding-left: 0px; }
+  .btn { min-height: 40px; padding: 6px 13px; }
 }
+
+.note { margin-top: 16px; padding: 13px 15px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft); font-size: 0.84rem; line-height: 1.6; }
+
+.note b { color: var(--green-deep); }
+
+.site-foot { border-top: 1px solid var(--line); background: var(--surface); margin-top: 28px; padding: 16px 0 calc(22px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 0.78rem; line-height: 1.7; }
+
+.site-foot strong { display: block; color: var(--ink); font-weight: 800; font-size: 0.9rem; letter-spacing: -0.025em; margin-bottom: 1px; }
+
+.site-foot a { color: var(--ink-soft); text-decoration: none; font-weight: 700; }
+
+.site-foot p { margin: 0px; }
+
+.site-foot .nowrap { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; scroll-behavior: auto !important; }
+}
+/* Search and navigation improvements. Content remains accessible without JavaScript. */
+[hidden] { display: none !important; }
+.trust-note { margin:8px 0 14px; color:var(--ink-soft); font-size:.9rem; line-height:1.55; border-left:3px solid var(--green-2); padding:3px 10px; }
+.find-panel { border:1px solid var(--green-line); border-radius:18px; background:var(--green-soft); padding:16px; margin-top:16px; }
+.find-panel h3 { font-size:1.15rem; margin:0 0 10px; line-height:1.35; color:var(--green-deep); }
+.find-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; align-items:end; }
+.find-field { display:grid; gap:5px; min-width:0; }
+.find-field label { color:var(--ink); font-size:.9rem; font-weight:800; }
+.find-field input, .find-field select { width:100%; min-width:0; min-height:48px; padding:10px 12px; border:1px solid #9cb5a4; border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:1rem; }
+.filter-reset { border:1px solid var(--green-line); background:white; border-radius:10px; min-height:48px; padding:9px 15px; color:var(--green-deep); font:inherit; font-size:.92rem; font-weight:800; cursor:pointer; }
+.filter-reset:hover { background:#e8f3ea; }
+.result-count { color:var(--green-deep); font-weight:800; font-size:.9rem; margin:12px 0 0; }
+.find-empty { text-align:center; margin-top:12px; padding:24px 14px; border:1px dashed var(--green-line); color:var(--ink-soft); border-radius:16px; }
+.find-empty strong { color:var(--ink); font-size:1.04rem; }
+.find-empty p { margin:5px 0 12px; }
+.footer-home { display:inline-flex; align-items:center; min-height:48px; color:var(--green-deep); text-decoration:underline; text-underline-offset:3px; }
+.form-btns .btn, .mini-btn {min-height:44px;}
+@media(min-width:640px){.find-controls{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;}.find-panel{padding:20px;}}
+@media(max-width:340px){.form-btns{padding-left:0;}.form-btns .btn{padding-inline:5px;gap:4px;}}
+
 </style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163A2A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="살피소">
+<link rel="manifest" href="https://ban810512-netizen.github.io/inae1/manifest.json">
+<link rel="apple-touch-icon" href="https://ban810512-netizen.github.io/inae1/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://ban810512-netizen.github.io/inae1/assets/icon-192.png">
+<meta name="description" content="살피소 자료실 — 어르신 활동 60종·실무자료실 35종·실무자 TOP 5 가이드와 작성 예시 3종, 그리고 장애인거주시설 실무 참고서식 60종(Word·PDF)을 한곳에서 내려받는 통합 자료실입니다.">
+<title>살피소 자료실 — 어르신·실무 95종 + 장애인거주시설 실무 참고서식 60종</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<link rel="canonical" href="https://ban810512-netizen.github.io/inae1/forms.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="살피소">
+<meta property="og:title" content="살피소 자료실 — 어르신·실무 95종 + 장애인거주시설 실무 참고서식 60종">
+<meta property="og:description" content="살피소 자료실 — 어르신 활동 60종·실무자료실 35종·실무자 TOP 5 가이드와 작성 예시 3종, 그리고 장애인거주시설 실무 참고서식 60종(Word·PDF)을 한곳에서 내려받는 통합 자료실입니다.">
+<meta property="og:url" content="https://ban810512-netizen.github.io/inae1/forms.html">
+<meta property="og:image" content="https://ban810512-netizen.github.io/inae1/assets/practice-thumb.jpg">
+<meta property="og:image:alt" content="정돈된 사회복지 실무 서류철과 노트북, 펜이 놓인 책상">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="살피소 자료실 — 어르신·실무 95종 + 장애인거주시설 실무 참고서식 60종">
+<meta name="twitter:description" content="살피소 자료실 — 어르신 활동 60종·실무자료실 35종·실무자 TOP 5 가이드와 작성 예시 3종, 그리고 장애인거주시설 실무 참고서식 60종(Word·PDF)을 한곳에서 내려받는 통합 자료실입니다.">
+<meta name="twitter:image" content="https://ban810512-netizen.github.io/inae1/assets/practice-thumb.jpg">
 </head>
 <body>
-<a class="skip" href="#top">본문으로 건너뛰기</a>
+<a class="skip" href="https://ban810512-netizen.github.io/inae1/forms.html#top">본문으로 건너뛰기</a>
 
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="back" href="index.html">← 살피소 홈으로</a>
-    <a class="head-brand" href="index.html" aria-label="살피소 홈">
+    <a class="back" href="https://ban810512-netizen.github.io/inae1/index.html">← 살피소 홈으로</a>
+    <a class="head-brand" href="https://ban810512-netizen.github.io/inae1/index.html" aria-label="살피소 홈">
       <span class="head-mark" aria-hidden="true">살</span>
       <span class="head-word">살피소 자료실</span>
     </a>
@@ -188,10 +302,11 @@ section[id]{scroll-margin-top:58px}
   <section class="hero" aria-labelledby="page-title">
     <p class="kicker">살피소 통합 자료실</p>
     <h1 id="page-title">살피소 자료실</h1>
-    <p class="lead">어르신 돌봄·사회복지 실무 자료 <b>95종</b>과 장애인거주시설 표준서식 <b>60종</b>을 한곳에서 바로 내려받으세요.</p>
+    <p class="lead">어르신 돌봄·사회복지 실무 자료 <b>95종</b>과 장애인거주시설 실무 참고서식 <b>60종</b>을 한곳에서 바로 내려받으세요.</p>
+    <p class="trust-note">살피소 자체 제작 실무 참고자료 · 자료 기준일 2026. 12. 20. · 기관에 적용하기 전 최신 사업안내 및 지정서식을 확인하세요.</p>
     <nav class="jump" aria-label="자료실 바로가기">
-      <a href="#elder"><span class="n">1</span>노인·재가 자료실 95종</a>
-      <a href="#facility"><span class="n">2</span>장애인거주시설 서식 60종</a>
+      <a href="https://ban810512-netizen.github.io/inae1/forms.html#elder"><span class="n">1</span>노인·재가 자료실 95종</a>
+      <a href="https://ban810512-netizen.github.io/inae1/forms.html#facility"><span class="n">2</span>장애인거주시설 서식 60종</a>
     </nav>
   </section>
 
@@ -218,7 +333,7 @@ section[id]{scroll-margin-top:58px}
         <span class="hub-ico">35종<small>실무</small></span>
         <span>
           <span class="hub-name">실무자료실 35종</span>
-          <span class="hub-desc">PDF 7종 · Word 18종 · 화면 도구 11종</span>
+          <span class="hub-desc">PDF 7종 · Word 17종 · 화면 도구 11종</span>
         </span>
         <span class="hub-arrow" aria-hidden="true">→</span>
       </a>
@@ -230,53 +345,53 @@ section[id]{scroll-margin-top:58px}
           <h3>실무자 TOP 5 가이드 &amp; 작성 예시 3종</h3>
           <p>처음엔 이것부터 · 초기상담 → 욕구조사 → 서비스 계획</p>
         </div>
-        <a class="top5-go" href="top5.html">가이드 보기 →</a>
+        <a class="top5-go" href="https://ban810512-netizen.github.io/inae1/top5.html">가이드 보기 →</a>
       </div>
       <div class="mini-list">
         <div class="mini-row">
           <span class="mini-name">실무자 TOP 5 가이드<small>인쇄용 PDF 2쪽 · 언제 쓰나 · 처음 5분</small></span>
           <span class="mini-btns">
-            <a class="mini-btn solid" href="files/%EC%82%B4%ED%94%BC%EC%86%8C-%EC%8B%A4%EB%AC%B4%EC%9E%90-TOP5-%EA%B0%80%EC%9D%B4%EB%93%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
-            <a class="mini-btn" href="files/%EC%82%B4%ED%94%BC%EC%86%8C-%EC%8B%A4%EB%AC%B4%EC%9E%90-TOP5-%EA%B0%80%EC%9D%B4%EB%93%9C.pdf" download>받기</a>
+            <a class="mini-btn solid" href="https://ban810512-netizen.github.io/inae1/files/%EC%82%B4%ED%94%BC%EC%86%8C-%EC%8B%A4%EB%AC%B4%EC%9E%90-TOP5-%EA%B0%80%EC%9D%B4%EB%93%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
+            <a class="mini-btn" href="https://ban810512-netizen.github.io/inae1/files/%EC%82%B4%ED%94%BC%EC%86%8C-%EC%8B%A4%EB%AC%B4%EC%9E%90-TOP5-%EA%B0%80%EC%9D%B4%EB%93%9C.pdf" download="">받기</a>
           </span>
         </div>
         <div class="mini-row">
           <span class="mini-name">예시 1 · 초기상담 기록지 작성예시<small>2026. 12. 8. · 원본 서식 form-04</small></span>
           <span class="mini-btns">
-            <a class="mini-btn solid" href="files/%EC%98%88%EC%8B%9C-01-%EC%B4%88%EA%B8%B0%EC%83%81%EB%8B%B4-%EA%B8%B0%EB%A1%9D%EC%A7%80-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
-            <a class="mini-btn" href="files/%EC%98%88%EC%8B%9C-01-%EC%B4%88%EA%B8%B0%EC%83%81%EB%8B%B4-%EA%B8%B0%EB%A1%9D%EC%A7%80-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.docx" download>Word 받기</a>
+            <a class="mini-btn solid" href="https://ban810512-netizen.github.io/inae1/files/%EC%98%88%EC%8B%9C-01-%EC%B4%88%EA%B8%B0%EC%83%81%EB%8B%B4-%EA%B8%B0%EB%A1%9D%EC%A7%80-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
+            <a class="mini-btn" href="https://ban810512-netizen.github.io/inae1/files/%EC%98%88%EC%8B%9C-01-%EC%B4%88%EA%B8%B0%EC%83%81%EB%8B%B4-%EA%B8%B0%EB%A1%9D%EC%A7%80-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.docx" download="">Word 받기</a>
           </span>
         </div>
         <div class="mini-row">
           <span class="mini-name">예시 2 · 욕구조사표 작성예시<small>2026. 12. 11. · 원본 서식 form-05</small></span>
           <span class="mini-btns">
-            <a class="mini-btn solid" href="files/%EC%98%88%EC%8B%9C-02-%EC%9A%95%EA%B5%AC%EC%A1%B0%EC%82%AC%ED%91%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
-            <a class="mini-btn" href="files/%EC%98%88%EC%8B%9C-02-%EC%9A%95%EA%B5%AC%EC%A1%B0%EC%82%AC%ED%91%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.docx" download>Word 받기</a>
+            <a class="mini-btn solid" href="https://ban810512-netizen.github.io/inae1/files/%EC%98%88%EC%8B%9C-02-%EC%9A%95%EA%B5%AC%EC%A1%B0%EC%82%AC%ED%91%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
+            <a class="mini-btn" href="https://ban810512-netizen.github.io/inae1/files/%EC%98%88%EC%8B%9C-02-%EC%9A%95%EA%B5%AC%EC%A1%B0%EC%82%AC%ED%91%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.docx" download="">Word 받기</a>
           </span>
         </div>
         <div class="mini-row">
           <span class="mini-name">예시 3 · 서비스 계획서 작성예시<small>2026. 12. 15. · 원본 서식 form-06</small></span>
           <span class="mini-btns">
-            <a class="mini-btn solid" href="files/%EC%98%88%EC%8B%9C-03-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B3%84%ED%9A%8D%EC%84%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
-            <a class="mini-btn" href="files/%EC%98%88%EC%8B%9C-03-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B3%84%ED%9A%8D%EC%84%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.docx" download>Word 받기</a>
+            <a class="mini-btn solid" href="https://ban810512-netizen.github.io/inae1/files/%EC%98%88%EC%8B%9C-03-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B3%84%ED%9A%8D%EC%84%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.pdf" target="_blank" rel="noopener">PDF 보기</a>
+            <a class="mini-btn" href="https://ban810512-netizen.github.io/inae1/files/%EC%98%88%EC%8B%9C-03-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B3%84%ED%9A%8D%EC%84%9C-%EC%9E%91%EC%84%B1%EC%98%88%EC%8B%9C.docx" download="">Word 받기</a>
           </span>
         </div>
       </div>
     </div>
   </section>
 
-    <!-- ② 장애인거주시설 표준서식 60종 -->
+    <!-- ② 장애인거주시설 실무 참고서식 60종 -->
   <section id="facility" aria-labelledby="facility-title">
     <div class="sec-head">
       <span class="sec-no" aria-hidden="true">2</span>
       <div>
-        <h2 class="sec-title" id="facility-title">장애인거주시설 표준서식 60종</h2>
-        <p class="sec-sub">65종·21종 장점 통합 완성본 · 2028 평가지표 연계</p>
+        <h2 class="sec-title" id="facility-title">장애인거주시설 실무 참고서식 60종</h2>
+        <p class="sec-sub">65종·21종 장점 통합 · 살피소 자체 제작 참고자료</p>
       </div>
     </div>
     <div class="badge-line">
       <span class="badge">65종·21종 장점 통합</span>
-      <span class="badge">2028 평가지표 연계</span>
+      <span class="badge">2028 지표 설명회 자료 참고 (2026. 12. 18.)</span>
       <span class="badge">7대 분야 60종</span>
       <span class="badge">Word 60 + PDF 60</span>
     </div>
@@ -284,26 +399,46 @@ section[id]{scroll-margin-top:58px}
     <div class="dl-top">
       <p class="dl-top-title">한눈에 내려받기</p>
       <div class="dl-btns">
-        <a class="dl-btn primary" href="files/disability-forms/%EC%9E%A5%EC%95%A0%EC%9D%B8%EA%B1%B0%EC%A3%BC%EC%8B%9C%EC%84%A4-%EC%9E%A5%EC%A0%90%ED%86%B5%ED%95%A9-%EC%B5%9C%EC%A2%85%EC%84%9C%EC%8B%9D.zip" download>
+        <a class="dl-btn primary" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/%EC%9E%A5%EC%95%A0%EC%9D%B8%EA%B1%B0%EC%A3%BC%EC%8B%9C%EC%84%A4-%EC%9E%A5%EC%A0%90%ED%86%B5%ED%95%A9-%EC%B5%9C%EC%A2%85%EC%84%9C%EC%8B%9D.zip" download="">
           <span>전체 60종 + 가이드 한 번에 받기 (ZIP, 5.0MB)<small>ZIP · 5.0MB · Word 60 + PDF 60 + 전체목록 가이드 + 비교안내</small></span>
           <span class="go" aria-hidden="true">↓</span>
         </a>
-        <a class="dl-btn secondary" href="files/disability-forms/00-%EC%A0%84%EC%B2%B4%EB%AA%A9%EB%A1%9D-%EB%B0%8F-%ED%99%9C%EC%9A%A9%EA%B0%80%EC%9D%B4%EB%93%9C.pdf" target="_blank" rel="noopener">
+        <a class="dl-btn secondary" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/00-%EC%A0%84%EC%B2%B4%EB%AA%A9%EB%A1%9D-%EB%B0%8F-%ED%99%9C%EC%9A%A9%EA%B0%80%EC%9D%B4%EB%93%9C.pdf" target="_blank" rel="noopener">
           <span>전체목록·활용가이드 PDF<small>PDF · 60종 전체 목록 · 작성 주기·담당 · 2028 지표 대응표</small></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="dl-btn secondary" href="files/disability-forms/65%EC%A2%85-vs-21%EC%A2%85-%EB%B9%84%EA%B5%90-%EB%B0%8F-%ED%86%B5%ED%95%A9%EC%95%88%EB%82%B4.pdf" target="_blank" rel="noopener">
+        <a class="dl-btn secondary" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/65%EC%A2%85-vs-21%EC%A2%85-%EB%B9%84%EA%B5%90-%EB%B0%8F-%ED%86%B5%ED%95%A9%EC%95%88%EB%82%B4.pdf" target="_blank" rel="noopener">
           <span>65종 vs 21종 비교안내 PDF<small>PDF · 무엇이 달라졌고 어떻게 60종으로 통합했나</small></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
       </div>
       <div class="dl-small">
-        <a class="dl-chip" href="top5.html">실무자 TOP 5 &amp; 작성 예시 3종 보기 →</a>
+        <a class="dl-chip" href="https://ban810512-netizen.github.io/inae1/top5.html">실무자 TOP 5 &amp; 작성 예시 3종 보기 →</a>
       </div>
     </div>
 
-    <div class="areas">
-    <details class="area" open>
+    <section class="find-panel" aria-labelledby="find-title" id="facility-finder" hidden>
+      <h3 id="find-title">서식 찾기</h3>
+      <form class="find-controls" role="search" aria-label="장애인거주시설 참고서식 검색" id="facility-search">
+        <div class="find-field">
+          <label for="form-keyword">서식명·업무 검색</label>
+          <input type="search" id="form-keyword" placeholder="예: 투약, 근무, 프로그램" maxlength="100" autocomplete="off" aria-controls="facility-areas">
+        </div>
+        <div class="find-field">
+          <label for="form-category">업무 분야</label>
+          <select id="form-category" aria-controls="facility-areas"><option value="">전체 분야 (60종)</option></select>
+        </div>
+        <button class="filter-reset" id="form-reset" type="reset">필터 초기화</button>
+      </form>
+      <p class="result-count" id="form-search-status" role="status" aria-live="polite" aria-atomic="true">60종의 서식을 찾았습니다.</p>
+    </section>
+    <div class="find-empty" id="facility-empty" hidden>
+      <strong>조건에 맞는 서식이 없어요.</strong>
+      <p>검색어를 짧게 바꾸거나 전체 분야를 선택해 보세요.</p>
+      <button class="filter-reset" type="button" id="form-empty-reset">전체 서식 보기</button>
+    </div>
+    <div class="areas" id="facility-areas">
+    <details class="area" open="">
       <summary class="area-head">
         <span class="area-num" aria-hidden="true">01</span>
         <span class="area-name">근무일지</span>
@@ -320,8 +455,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/01-%EC%83%9D%ED%99%9C%EC%9E%AC%ED%99%9C%EA%B5%90%EC%82%AC-%EA%B5%90%EB%8C%80%EA%B7%BC%EB%AC%B4%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/01-%EC%83%9D%ED%99%9C%EC%9E%AC%ED%99%9C%EA%B5%90%EC%82%AC-%EA%B5%90%EB%8C%80%EA%B7%BC%EB%AC%B4%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="생활재활교사 교대근무일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/01-%EC%83%9D%ED%99%9C%EC%9E%AC%ED%99%9C%EA%B5%90%EC%82%AC-%EA%B5%90%EB%8C%80%EA%B7%BC%EB%AC%B4%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="생활재활교사 교대근무일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/01-%EC%83%9D%ED%99%9C%EC%9E%AC%ED%99%9C%EA%B5%90%EC%82%AC-%EA%B5%90%EB%8C%80%EA%B7%BC%EB%AC%B4%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -333,8 +468,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/02-%EC%95%BC%EA%B0%84%EC%88%9C%EC%B0%B0-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/02-%EC%95%BC%EA%B0%84%EC%88%9C%EC%B0%B0-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="야간순찰 안전점검일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/02-%EC%95%BC%EA%B0%84%EC%88%9C%EC%B0%B0-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="야간순찰 안전점검일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/02-%EC%95%BC%EA%B0%84%EC%88%9C%EC%B0%B0-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -346,8 +481,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/03-%EA%B7%BC%EB%AC%B4%EA%B5%90%EB%8C%80-%EC%97%85%EB%AC%B4%EC%9D%B8%EC%88%98%EC%9D%B8%EA%B3%84%EB%B6%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/03-%EA%B7%BC%EB%AC%B4%EA%B5%90%EB%8C%80-%EC%97%85%EB%AC%B4%EC%9D%B8%EC%88%98%EC%9D%B8%EA%B3%84%EB%B6%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="근무교대 업무인수인계부 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/03-%EA%B7%BC%EB%AC%B4%EA%B5%90%EB%8C%80-%EC%97%85%EB%AC%B4%EC%9D%B8%EC%88%98%EC%9D%B8%EA%B3%84%EB%B6%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="근무교대 업무인수인계부 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/03-%EA%B7%BC%EB%AC%B4%EA%B5%90%EB%8C%80-%EC%97%85%EB%AC%B4%EC%9D%B8%EC%88%98%EC%9D%B8%EA%B3%84%EB%B6%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -359,8 +494,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/22-%EC%B6%9C%ED%87%B4%EA%B7%BC-%EA%B7%BC%EB%AC%B4%EC%83%81%ED%99%A9-%EB%8C%80%EC%A1%B0%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/22-%EC%B6%9C%ED%87%B4%EA%B7%BC-%EA%B7%BC%EB%AC%B4%EC%83%81%ED%99%A9-%EB%8C%80%EC%A1%B0%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="출퇴근·근무상황 대조표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/22-%EC%B6%9C%ED%87%B4%EA%B7%BC-%EA%B7%BC%EB%AC%B4%EC%83%81%ED%99%A9-%EB%8C%80%EC%A1%B0%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="출퇴근·근무상황 대조표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/22-%EC%B6%9C%ED%87%B4%EA%B7%BC-%EA%B7%BC%EB%AC%B4%EC%83%81%ED%99%A9-%EB%8C%80%EC%A1%B0%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -372,8 +507,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/23-%ED%9C%B4%EA%B0%80-%EB%8C%80%EC%B2%B4%EA%B7%BC%EB%AC%B4-%EB%B0%8F-%EB%B3%80%EA%B2%BD-%EC%8B%A0%EC%B2%AD%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/23-%ED%9C%B4%EA%B0%80-%EB%8C%80%EC%B2%B4%EA%B7%BC%EB%AC%B4-%EB%B0%8F-%EB%B3%80%EA%B2%BD-%EC%8B%A0%EC%B2%AD%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="휴가·대체근무 및 변경 신청서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/23-%ED%9C%B4%EA%B0%80-%EB%8C%80%EC%B2%B4%EA%B7%BC%EB%AC%B4-%EB%B0%8F-%EB%B3%80%EA%B2%BD-%EC%8B%A0%EC%B2%AD%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="휴가·대체근무 및 변경 신청서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/23-%ED%9C%B4%EA%B0%80-%EB%8C%80%EC%B2%B4%EA%B7%BC%EB%AC%B4-%EB%B0%8F-%EB%B3%80%EA%B2%BD-%EC%8B%A0%EC%B2%AD%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -385,8 +520,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/24-%EC%B6%9C%EC%9E%A5-%EC%99%B8%EC%B6%9C-%EB%B0%8F-%EB%B3%B5%EA%B7%80%EB%B3%B4%EA%B3%A0.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/24-%EC%B6%9C%EC%9E%A5-%EC%99%B8%EC%B6%9C-%EB%B0%8F-%EB%B3%B5%EA%B7%80%EB%B3%B4%EA%B3%A0.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="출장·외출 및 복귀보고 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/24-%EC%B6%9C%EC%9E%A5-%EC%99%B8%EC%B6%9C-%EB%B0%8F-%EB%B3%B5%EA%B7%80%EB%B3%B4%EA%B3%A0.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="출장·외출 및 복귀보고 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/24-%EC%B6%9C%EC%9E%A5-%EC%99%B8%EC%B6%9C-%EB%B0%8F-%EB%B3%B5%EA%B7%80%EB%B3%B4%EA%B3%A0.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -398,8 +533,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/25-%EC%95%BC%EA%B0%84%EA%B7%BC%EB%AC%B4-%EC%A4%80%EB%B9%84-%ED%99%95%EC%9D%B8%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/25-%EC%95%BC%EA%B0%84%EA%B7%BC%EB%AC%B4-%EC%A4%80%EB%B9%84-%ED%99%95%EC%9D%B8%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="야간근무 준비 확인서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/25-%EC%95%BC%EA%B0%84%EA%B7%BC%EB%AC%B4-%EC%A4%80%EB%B9%84-%ED%99%95%EC%9D%B8%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="야간근무 준비 확인서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/25-%EC%95%BC%EA%B0%84%EA%B7%BC%EB%AC%B4-%EC%A4%80%EB%B9%84-%ED%99%95%EC%9D%B8%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       </ul>
@@ -421,8 +556,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/04-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%99%B8%EC%B6%9C%EC%99%B8%EB%B0%95-%EA%B7%80%EA%B0%80%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/04-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%99%B8%EC%B6%9C%EC%99%B8%EB%B0%95-%EA%B7%80%EA%B0%80%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="이용인 외출·외박·귀가관리대장 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/04-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%99%B8%EC%B6%9C%EC%99%B8%EB%B0%95-%EA%B7%80%EA%B0%80%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="이용인 외출·외박·귀가관리대장 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/04-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%99%B8%EC%B6%9C%EC%99%B8%EB%B0%95-%EA%B7%80%EA%B0%80%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -434,8 +569,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/05-%EC%9D%B8%EA%B6%8C%EC%A7%80%ED%82%B4%EC%9D%B4%EB%8B%A8-%EA%B3%A0%EC%B6%A9%EC%B2%98%EB%A6%AC-%ED%9A%8C%EC%9D%98%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/05-%EC%9D%B8%EA%B6%8C%EC%A7%80%ED%82%B4%EC%9D%B4%EB%8B%A8-%EA%B3%A0%EC%B6%A9%EC%B2%98%EB%A6%AC-%ED%9A%8C%EC%9D%98%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="인권지킴이단 고충처리 회의록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/05-%EC%9D%B8%EA%B6%8C%EC%A7%80%ED%82%B4%EC%9D%B4%EB%8B%A8-%EA%B3%A0%EC%B6%A9%EC%B2%98%EB%A6%AC-%ED%9A%8C%EC%9D%98%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="인권지킴이단 고충처리 회의록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/05-%EC%9D%B8%EA%B6%8C%EC%A7%80%ED%82%B4%EC%9D%B4%EB%8B%A8-%EA%B3%A0%EC%B6%A9%EC%B2%98%EB%A6%AC-%ED%9A%8C%EC%9D%98%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -447,8 +582,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/06-%ED%91%9C%EC%A4%80-%EA%B8%B0%EC%95%88%EB%AC%B8-%EB%B0%8F-%EC%8B%9C%ED%96%89%EB%AC%B8.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/06-%ED%91%9C%EC%A4%80-%EA%B8%B0%EC%95%88%EB%AC%B8-%EB%B0%8F-%EC%8B%9C%ED%96%89%EB%AC%B8.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="표준 기안문 및 시행문 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/06-%ED%91%9C%EC%A4%80-%EA%B8%B0%EC%95%88%EB%AC%B8-%EB%B0%8F-%EC%8B%9C%ED%96%89%EB%AC%B8.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="표준 기안문 및 시행문 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/06-%ED%91%9C%EC%A4%80-%EA%B8%B0%EC%95%88%EB%AC%B8-%EB%B0%8F-%EC%8B%9C%ED%96%89%EB%AC%B8.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -460,8 +595,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/26-%EB%AC%B8%EC%84%9C-%EC%A0%91%EC%88%98-%EB%B0%9C%EC%86%A1%EB%8C%80%EC%9E%A5.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/26-%EB%AC%B8%EC%84%9C-%EC%A0%91%EC%88%98-%EB%B0%9C%EC%86%A1%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="문서 접수·발송대장 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/26-%EB%AC%B8%EC%84%9C-%EC%A0%91%EC%88%98-%EB%B0%9C%EC%86%A1%EB%8C%80%EC%9E%A5.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="문서 접수·발송대장 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/26-%EB%AC%B8%EC%84%9C-%EC%A0%91%EC%88%98-%EB%B0%9C%EC%86%A1%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -473,8 +608,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/27-%EC%8B%9C%EC%84%A4%EC%9A%B4%EC%98%81%EC%9C%84%EC%9B%90%ED%9A%8C-%ED%9A%8C%EC%9D%98%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/27-%EC%8B%9C%EC%84%A4%EC%9A%B4%EC%98%81%EC%9C%84%EC%9B%90%ED%9A%8C-%ED%9A%8C%EC%9D%98%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="시설운영위원회 회의록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/27-%EC%8B%9C%EC%84%A4%EC%9A%B4%EC%98%81%EC%9C%84%EC%9B%90%ED%9A%8C-%ED%9A%8C%EC%9D%98%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="시설운영위원회 회의록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/27-%EC%8B%9C%EC%84%A4%EC%9A%B4%EC%98%81%EC%9C%84%EC%9B%90%ED%9A%8C-%ED%9A%8C%EC%9D%98%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -486,8 +621,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/28-%EC%97%B0%EA%B0%84-%EC%A4%91%EC%9E%A5%EA%B8%B0-%EC%82%AC%EC%97%85%EA%B3%84%ED%9A%8D-%EB%B0%8F-%ED%8F%89%EA%B0%80%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/28-%EC%97%B0%EA%B0%84-%EC%A4%91%EC%9E%A5%EA%B8%B0-%EC%82%AC%EC%97%85%EA%B3%84%ED%9A%8D-%EB%B0%8F-%ED%8F%89%EA%B0%80%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="연간·중장기 사업계획 및 평가서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/28-%EC%97%B0%EA%B0%84-%EC%A4%91%EC%9E%A5%EA%B8%B0-%EC%82%AC%EC%97%85%EA%B3%84%ED%9A%8D-%EB%B0%8F-%ED%8F%89%EA%B0%80%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="연간·중장기 사업계획 및 평가서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/28-%EC%97%B0%EA%B0%84-%EC%A4%91%EC%9E%A5%EA%B8%B0-%EC%82%AC%EC%97%85%EA%B3%84%ED%9A%8D-%EB%B0%8F-%ED%8F%89%EA%B0%80%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -499,8 +634,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/29-%EC%B1%84%EC%9A%A9-%EC%9D%B8%EC%82%AC-%EA%B2%80%EC%A6%9D%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/29-%EC%B1%84%EC%9A%A9-%EC%9D%B8%EC%82%AC-%EA%B2%80%EC%A6%9D%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="채용·인사 검증표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/29-%EC%B1%84%EC%9A%A9-%EC%9D%B8%EC%82%AC-%EA%B2%80%EC%A6%9D%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="채용·인사 검증표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/29-%EC%B1%84%EC%9A%A9-%EC%9D%B8%EC%82%AC-%EA%B2%80%EC%A6%9D%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -512,8 +647,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/30-%EC%9B%94%EB%B3%84-%EC%9D%B8%EB%A0%A5-%EA%B7%BC%EC%86%8D-%EA%B4%80%EB%A6%AC%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/30-%EC%9B%94%EB%B3%84-%EC%9D%B8%EB%A0%A5-%EA%B7%BC%EC%86%8D-%EA%B4%80%EB%A6%AC%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="월별 인력·근속 관리표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/30-%EC%9B%94%EB%B3%84-%EC%9D%B8%EB%A0%A5-%EA%B7%BC%EC%86%8D-%EA%B4%80%EB%A6%AC%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="월별 인력·근속 관리표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/30-%EC%9B%94%EB%B3%84-%EC%9D%B8%EB%A0%A5-%EA%B7%BC%EC%86%8D-%EA%B4%80%EB%A6%AC%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -525,8 +660,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/31-%EC%A7%81%EC%9B%90-%EA%B5%90%EC%9C%A1-%ED%9B%88%EB%A0%A8-%EC%9D%B4%EC%88%98%EB%8C%80%EC%9E%A5.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/31-%EC%A7%81%EC%9B%90-%EA%B5%90%EC%9C%A1-%ED%9B%88%EB%A0%A8-%EC%9D%B4%EC%88%98%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="직원 교육·훈련 이수대장 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/31-%EC%A7%81%EC%9B%90-%EA%B5%90%EC%9C%A1-%ED%9B%88%EB%A0%A8-%EC%9D%B4%EC%88%98%EB%8C%80%EC%9E%A5.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="직원 교육·훈련 이수대장 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/31-%EC%A7%81%EC%9B%90-%EA%B5%90%EC%9C%A1-%ED%9B%88%EB%A0%A8-%EC%9D%B4%EC%88%98%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -538,8 +673,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/32-%EC%A7%81%EC%9B%90-%EC%8A%88%ED%8D%BC%EB%B9%84%EC%A0%84-%EA%B3%A0%EC%B6%A9%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/32-%EC%A7%81%EC%9B%90-%EC%8A%88%ED%8D%BC%EB%B9%84%EC%A0%84-%EA%B3%A0%EC%B6%A9%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="직원 슈퍼비전·고충지원 기록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/32-%EC%A7%81%EC%9B%90-%EC%8A%88%ED%8D%BC%EB%B9%84%EC%A0%84-%EA%B3%A0%EC%B6%A9%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="직원 슈퍼비전·고충지원 기록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/32-%EC%A7%81%EC%9B%90-%EC%8A%88%ED%8D%BC%EB%B9%84%EC%A0%84-%EA%B3%A0%EC%B6%A9%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -551,8 +686,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/33-%EC%A7%80%EC%B6%9C-%ED%92%88%EC%9D%98-%EC%A7%91%ED%96%89-%EA%B2%80%EC%A6%9D%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/33-%EC%A7%80%EC%B6%9C-%ED%92%88%EC%9D%98-%EC%A7%91%ED%96%89-%EA%B2%80%EC%A6%9D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="지출 품의·집행 검증서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/33-%EC%A7%80%EC%B6%9C-%ED%92%88%EC%9D%98-%EC%A7%91%ED%96%89-%EA%B2%80%EC%A6%9D%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="지출 품의·집행 검증서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/33-%EC%A7%80%EC%B6%9C-%ED%92%88%EC%9D%98-%EC%A7%91%ED%96%89-%EA%B2%80%EC%A6%9D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -564,8 +699,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/34-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EC%A0%91%EA%B7%BC-%EB%B3%B4%ED%98%B8-%EC%A0%90%EA%B2%80%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/34-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EC%A0%91%EA%B7%BC-%EB%B3%B4%ED%98%B8-%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="개인정보 접근·보호 점검표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/34-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EC%A0%91%EA%B7%BC-%EB%B3%B4%ED%98%B8-%EC%A0%90%EA%B2%80%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="개인정보 접근·보호 점검표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/34-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EC%A0%91%EA%B7%BC-%EB%B3%B4%ED%98%B8-%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -577,8 +712,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/35-%EC%9C%A4%EB%A6%AC-%EC%9D%B8%EA%B6%8C%EC%B9%A8%ED%95%B4-%EB%8C%80%EC%9D%91-%EA%B8%B0%EB%A1%9D%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/35-%EC%9C%A4%EB%A6%AC-%EC%9D%B8%EA%B6%8C%EC%B9%A8%ED%95%B4-%EB%8C%80%EC%9D%91-%EA%B8%B0%EB%A1%9D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="윤리·인권침해 대응 기록서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/35-%EC%9C%A4%EB%A6%AC-%EC%9D%B8%EA%B6%8C%EC%B9%A8%ED%95%B4-%EB%8C%80%EC%9D%91-%EA%B8%B0%EB%A1%9D%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="윤리·인권침해 대응 기록서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/35-%EC%9C%A4%EB%A6%AC-%EC%9D%B8%EA%B6%8C%EC%B9%A8%ED%95%B4-%EB%8C%80%EC%9D%91-%EA%B8%B0%EB%A1%9D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -590,8 +725,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/36-%EC%A7%80%EB%8F%84%EC%A0%90%EA%B2%80-%EC%9E%90%EC%B2%B4%ED%8F%89%EA%B0%80-%EA%B0%9C%EC%84%A0%EB%8C%80%EC%9E%A5.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/36-%EC%A7%80%EB%8F%84%EC%A0%90%EA%B2%80-%EC%9E%90%EC%B2%B4%ED%8F%89%EA%B0%80-%EA%B0%9C%EC%84%A0%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="지도점검·자체평가 개선대장 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/36-%EC%A7%80%EB%8F%84%EC%A0%90%EA%B2%80-%EC%9E%90%EC%B2%B4%ED%8F%89%EA%B0%80-%EA%B0%9C%EC%84%A0%EB%8C%80%EC%9E%A5.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="지도점검·자체평가 개선대장 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/36-%EC%A7%80%EB%8F%84%EC%A0%90%EA%B2%80-%EC%9E%90%EC%B2%B4%ED%8F%89%EA%B0%80-%EA%B0%9C%EC%84%A0%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -603,8 +738,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/37-%EC%9A%B0%EC%84%A0%EA%B5%AC%EB%A7%A4-%EC%9C%A4%EB%A6%AC%EC%8B%A4%EC%B2%9C-%EC%8B%A4%EC%A0%81%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/37-%EC%9A%B0%EC%84%A0%EA%B5%AC%EB%A7%A4-%EC%9C%A4%EB%A6%AC%EC%8B%A4%EC%B2%9C-%EC%8B%A4%EC%A0%81%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="우선구매·윤리실천 실적표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/37-%EC%9A%B0%EC%84%A0%EA%B5%AC%EB%A7%A4-%EC%9C%A4%EB%A6%AC%EC%8B%A4%EC%B2%9C-%EC%8B%A4%EC%A0%81%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="우선구매·윤리실천 실적표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/37-%EC%9A%B0%EC%84%A0%EA%B5%AC%EB%A7%A4-%EC%9C%A4%EB%A6%AC%EC%8B%A4%EC%B2%9C-%EC%8B%A4%EC%A0%81%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       </ul>
@@ -626,8 +761,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/07-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D%EC%84%9C-ISP-%ED%91%9C%EC%A4%80%EC%84%9C%EC%8B%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/07-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D%EC%84%9C-ISP-%ED%91%9C%EC%A4%80%EC%84%9C%EC%8B%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="개별지원계획서(ISP) 표준서식 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/07-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D%EC%84%9C-ISP-%ED%91%9C%EC%A4%80%EC%84%9C%EC%8B%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="개별지원계획서(ISP) 표준서식 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/07-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D%EC%84%9C-ISP-%ED%91%9C%EC%A4%80%EC%84%9C%EC%8B%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -639,8 +774,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/08-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-%EB%B0%8F-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/08-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-%EB%B0%8F-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="프로그램 계획서 및 진행일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/08-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-%EB%B0%8F-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="프로그램 계획서 및 진행일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/08-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-%EB%B0%8F-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -652,8 +787,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/09-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EB%B0%8F-%EA%B2%B0%EA%B3%BC%ED%8F%89%EA%B0%80%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/09-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EB%B0%8F-%EA%B2%B0%EA%B3%BC%ED%8F%89%EA%B0%80%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="프로그램 만족도 및 결과평가서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/09-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EB%B0%8F-%EA%B2%B0%EA%B3%BC%ED%8F%89%EA%B0%80%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="프로그램 만족도 및 결과평가서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/09-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EB%B0%8F-%EA%B2%B0%EA%B3%BC%ED%8F%89%EA%B0%80%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -665,8 +800,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/38-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EB%B3%80%ED%99%94-%EC%82%AC%EC%A0%84%EC%82%AC%ED%9B%84-%ED%8F%89%EA%B0%80%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/38-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EB%B3%80%ED%99%94-%EC%82%AC%EC%A0%84%EC%82%AC%ED%9B%84-%ED%8F%89%EA%B0%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="이용자 변화 사전·사후 평가표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/38-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EB%B3%80%ED%99%94-%EC%82%AC%EC%A0%84%EC%82%AC%ED%9B%84-%ED%8F%89%EA%B0%80%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="이용자 변화 사전·사후 평가표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/38-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EB%B3%80%ED%99%94-%EC%82%AC%EC%A0%84%EC%82%AC%ED%9B%84-%ED%8F%89%EA%B0%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -678,8 +813,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/39-%EC%A7%80%EC%97%AD%EC%82%AC%ED%9A%8C-%EC%B0%B8%EC%97%AC-%EC%9E%90%EC%9B%90%EC%97%B0%EA%B3%84-%EA%B8%B0%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/39-%EC%A7%80%EC%97%AD%EC%82%AC%ED%9A%8C-%EC%B0%B8%EC%97%AC-%EC%9E%90%EC%9B%90%EC%97%B0%EA%B3%84-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="지역사회 참여·자원연계 기록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/39-%EC%A7%80%EC%97%AD%EC%82%AC%ED%9A%8C-%EC%B0%B8%EC%97%AC-%EC%9E%90%EC%9B%90%EC%97%B0%EA%B3%84-%EA%B8%B0%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="지역사회 참여·자원연계 기록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/39-%EC%A7%80%EC%97%AD%EC%82%AC%ED%9A%8C-%EC%B0%B8%EC%97%AC-%EC%9E%90%EC%9B%90%EC%97%B0%EA%B3%84-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -691,8 +826,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/40-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EA%B5%90%EC%9C%A1-%EC%A0%95%EB%B3%B4%EC%A0%9C%EA%B3%B5-%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/40-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EA%B5%90%EC%9C%A1-%EC%A0%95%EB%B3%B4%EC%A0%9C%EA%B3%B5-%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="이용자 교육·정보제공 일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/40-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EA%B5%90%EC%9C%A1-%EC%A0%95%EB%B3%B4%EC%A0%9C%EA%B3%B5-%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="이용자 교육·정보제공 일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/40-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EA%B5%90%EC%9C%A1-%EC%A0%95%EB%B3%B4%EC%A0%9C%EA%B3%B5-%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -704,8 +839,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/41-%EC%B0%B8%EC%97%AC-%ED%99%95%EC%9D%B8-%EC%9D%98%EC%82%AC%ED%91%9C%ED%98%84-%EA%B8%B0%EB%A1%9D%EB%B6%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/41-%EC%B0%B8%EC%97%AC-%ED%99%95%EC%9D%B8-%EC%9D%98%EC%82%AC%ED%91%9C%ED%98%84-%EA%B8%B0%EB%A1%9D%EB%B6%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="참여 확인·의사표현 기록부 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/41-%EC%B0%B8%EC%97%AC-%ED%99%95%EC%9D%B8-%EC%9D%98%EC%82%AC%ED%91%9C%ED%98%84-%EA%B8%B0%EB%A1%9D%EB%B6%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="참여 확인·의사표현 기록부 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/41-%EC%B0%B8%EC%97%AC-%ED%99%95%EC%9D%B8-%EC%9D%98%EC%82%AC%ED%91%9C%ED%98%84-%EA%B8%B0%EB%A1%9D%EB%B6%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       </ul>
@@ -727,8 +862,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/10-%ED%88%AC%EC%95%BD%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5-%EB%B0%8F-%EB%B3%B5%EC%95%BD%ED%99%95%EC%9D%B8%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/10-%ED%88%AC%EC%95%BD%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5-%EB%B0%8F-%EB%B3%B5%EC%95%BD%ED%99%95%EC%9D%B8%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="투약관리대장 및 복약확인서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/10-%ED%88%AC%EC%95%BD%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5-%EB%B0%8F-%EB%B3%B5%EC%95%BD%ED%99%95%EC%9D%B8%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="투약관리대장 및 복약확인서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/10-%ED%88%AC%EC%95%BD%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5-%EB%B0%8F-%EB%B3%B5%EC%95%BD%ED%99%95%EC%9D%B8%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -740,8 +875,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/11-%ED%99%9C%EB%A0%A5%EC%A7%95%ED%9B%84-%EA%B1%B4%EA%B0%95%EC%83%81%ED%83%9C-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/11-%ED%99%9C%EB%A0%A5%EC%A7%95%ED%9B%84-%EA%B1%B4%EA%B0%95%EC%83%81%ED%83%9C-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="활력징후·건강상태 관찰기록지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/11-%ED%99%9C%EB%A0%A5%EC%A7%95%ED%9B%84-%EA%B1%B4%EA%B0%95%EC%83%81%ED%83%9C-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="활력징후·건강상태 관찰기록지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/11-%ED%99%9C%EB%A0%A5%EC%A7%95%ED%9B%84-%EA%B1%B4%EA%B0%95%EC%83%81%ED%83%9C-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -753,8 +888,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/12-%EB%B3%91%EC%9B%90%EC%A7%84%EB%A3%8C-%EC%9D%91%EA%B8%89%EC%9D%B4%EC%86%A1-%EA%B8%B0%EB%A1%9D%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/12-%EB%B3%91%EC%9B%90%EC%A7%84%EB%A3%8C-%EC%9D%91%EA%B8%89%EC%9D%B4%EC%86%A1-%EA%B8%B0%EB%A1%9D%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="병원진료·응급이송 기록지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/12-%EB%B3%91%EC%9B%90%EC%A7%84%EB%A3%8C-%EC%9D%91%EA%B8%89%EC%9D%B4%EC%86%A1-%EA%B8%B0%EB%A1%9D%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="병원진료·응급이송 기록지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/12-%EB%B3%91%EC%9B%90%EC%A7%84%EB%A3%8C-%EC%9D%91%EA%B8%89%EC%9D%B4%EC%86%A1-%EA%B8%B0%EB%A1%9D%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -766,8 +901,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/42-%EC%95%BD%ED%92%88-%EC%88%98%EB%B6%88-%EB%B3%B4%EA%B4%80-%ED%8F%90%EA%B8%B0-%EB%8C%80%EC%9E%A5.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/42-%EC%95%BD%ED%92%88-%EC%88%98%EB%B6%88-%EB%B3%B4%EA%B4%80-%ED%8F%90%EA%B8%B0-%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="약품 수불·보관·폐기 대장 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/42-%EC%95%BD%ED%92%88-%EC%88%98%EB%B6%88-%EB%B3%B4%EA%B4%80-%ED%8F%90%EA%B8%B0-%EB%8C%80%EC%9E%A5.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="약품 수불·보관·폐기 대장 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/42-%EC%95%BD%ED%92%88-%EC%88%98%EB%B6%88-%EB%B3%B4%EA%B4%80-%ED%8F%90%EA%B8%B0-%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -779,8 +914,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/43-%EA%B2%80%EC%A7%84-%EA%B1%B4%EA%B0%95%EC%9C%84%ED%97%98%EA%B5%B0-%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/43-%EA%B2%80%EC%A7%84-%EA%B1%B4%EA%B0%95%EC%9C%84%ED%97%98%EA%B5%B0-%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="검진·건강위험군 관리계획서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/43-%EA%B2%80%EC%A7%84-%EA%B1%B4%EA%B0%95%EC%9C%84%ED%97%98%EA%B5%B0-%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="검진·건강위험군 관리계획서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/43-%EA%B2%80%EC%A7%84-%EA%B1%B4%EA%B0%95%EC%9C%84%ED%97%98%EA%B5%B0-%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -792,8 +927,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/44-%EC%9D%91%EA%B8%89%EC%83%81%ED%99%A9-%EC%95%88%EC%A0%84%EC%82%AC%EA%B3%A0-%EB%B3%B4%EA%B3%A0%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/44-%EC%9D%91%EA%B8%89%EC%83%81%ED%99%A9-%EC%95%88%EC%A0%84%EC%82%AC%EA%B3%A0-%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="응급상황·안전사고 보고서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/44-%EC%9D%91%EA%B8%89%EC%83%81%ED%99%A9-%EC%95%88%EC%A0%84%EC%82%AC%EA%B3%A0-%EB%B3%B4%EA%B3%A0%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="응급상황·안전사고 보고서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/44-%EC%9D%91%EA%B8%89%EC%83%81%ED%99%A9-%EC%95%88%EC%A0%84%EC%82%AC%EA%B3%A0-%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -805,8 +940,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/45-%EA%B0%90%EC%97%BC%EA%B4%80%EB%A6%AC-%EC%9C%A0%EC%A6%9D%EC%83%81-%EB%8C%80%EC%9D%91-%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/45-%EA%B0%90%EC%97%BC%EA%B4%80%EB%A6%AC-%EC%9C%A0%EC%A6%9D%EC%83%81-%EB%8C%80%EC%9D%91-%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="감염관리·유증상 대응 일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/45-%EA%B0%90%EC%97%BC%EA%B4%80%EB%A6%AC-%EC%9C%A0%EC%A6%9D%EC%83%81-%EB%8C%80%EC%9D%91-%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="감염관리·유증상 대응 일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/45-%EA%B0%90%EC%97%BC%EA%B4%80%EB%A6%AC-%EC%9C%A0%EC%A6%9D%EC%83%81-%EB%8C%80%EC%9D%91-%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       </ul>
@@ -828,8 +963,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/13-%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C-%EB%B0%8F-%EC%B9%98%EB%A3%8C%EC%8B%9D-%EA%B4%80%EB%A6%AC%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/13-%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C-%EB%B0%8F-%EC%B9%98%EB%A3%8C%EC%8B%9D-%EA%B4%80%EB%A6%AC%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="주간식단표 및 치료식 관리표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/13-%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C-%EB%B0%8F-%EC%B9%98%EB%A3%8C%EC%8B%9D-%EA%B4%80%EB%A6%AC%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="주간식단표 및 치료식 관리표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/13-%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C-%EB%B0%8F-%EC%B9%98%EB%A3%8C%EC%8B%9D-%EA%B4%80%EB%A6%AC%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -841,8 +976,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/14-%EA%B2%80%EC%8B%9D%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EB%B3%B4%EC%A1%B4%EC%8B%9D-%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/14-%EA%B2%80%EC%8B%9D%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EB%B3%B4%EC%A1%B4%EC%8B%9D-%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="검식일지 및 보존식 관리대장 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/14-%EA%B2%80%EC%8B%9D%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EB%B3%B4%EC%A1%B4%EC%8B%9D-%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="검식일지 및 보존식 관리대장 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/14-%EA%B2%80%EC%8B%9D%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EB%B3%B4%EC%A1%B4%EC%8B%9D-%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -854,8 +989,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/15-%EC%A1%B0%EB%A6%AC%EC%8B%A4-%EC%9C%84%EC%83%9D%EC%95%88%EC%A0%84-%EB%83%89%EC%9E%A5%EB%83%89%EB%8F%99%EC%98%A8%EB%8F%84-%EC%A0%90%EA%B2%80%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/15-%EC%A1%B0%EB%A6%AC%EC%8B%A4-%EC%9C%84%EC%83%9D%EC%95%88%EC%A0%84-%EB%83%89%EC%9E%A5%EB%83%89%EB%8F%99%EC%98%A8%EB%8F%84-%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="조리실 위생안전·냉장냉동온도 점검표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/15-%EC%A1%B0%EB%A6%AC%EC%8B%A4-%EC%9C%84%EC%83%9D%EC%95%88%EC%A0%84-%EB%83%89%EC%9E%A5%EB%83%89%EB%8F%99%EC%98%A8%EB%8F%84-%EC%A0%90%EA%B2%80%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="조리실 위생안전·냉장냉동온도 점검표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/15-%EC%A1%B0%EB%A6%AC%EC%8B%A4-%EC%9C%84%EC%83%9D%EC%95%88%EC%A0%84-%EB%83%89%EC%9E%A5%EB%83%89%EB%8F%99%EC%98%A8%EB%8F%84-%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -867,8 +1002,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/46-%EC%8B%9D%EC%82%AC-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EC%84%A0%ED%98%B8-%EB%B0%98%EC%98%81%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/46-%EC%8B%9D%EC%82%AC-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EC%84%A0%ED%98%B8-%EB%B0%98%EC%98%81%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="식사 만족도·선호 반영표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/46-%EC%8B%9D%EC%82%AC-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EC%84%A0%ED%98%B8-%EB%B0%98%EC%98%81%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="식사 만족도·선호 반영표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/46-%EC%8B%9D%EC%82%AC-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EC%84%A0%ED%98%B8-%EB%B0%98%EC%98%81%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -880,8 +1015,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/47-%EC%83%9D%ED%99%9C%EC%8B%A4%EB%B3%84-%EA%B0%80%EC%A0%95%EC%8B%9D-%EC%9A%B4%EC%98%81%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/47-%EC%83%9D%ED%99%9C%EC%8B%A4%EB%B3%84-%EA%B0%80%EC%A0%95%EC%8B%9D-%EC%9A%B4%EC%98%81%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="생활실별 가정식 운영일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/47-%EC%83%9D%ED%99%9C%EC%8B%A4%EB%B3%84-%EA%B0%80%EC%A0%95%EC%8B%9D-%EC%9A%B4%EC%98%81%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="생활실별 가정식 운영일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/47-%EC%83%9D%ED%99%9C%EC%8B%A4%EB%B3%84-%EA%B0%80%EC%A0%95%EC%8B%9D-%EC%9A%B4%EC%98%81%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       </ul>
@@ -903,8 +1038,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/16-%EC%B0%A8%EB%9F%89%EC%9A%B4%ED%96%89%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/16-%EC%B0%A8%EB%9F%89%EC%9A%B4%ED%96%89%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="차량운행일지 및 안전점검표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/16-%EC%B0%A8%EB%9F%89%EC%9A%B4%ED%96%89%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="차량운행일지 및 안전점검표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/16-%EC%B0%A8%EB%9F%89%EC%9A%B4%ED%96%89%EC%9D%BC%EC%A7%80-%EB%B0%8F-%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -916,8 +1051,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/17-%EC%8B%9C%EC%84%A4%EB%AC%BC-%EC%86%8C%EB%B0%A9-%EC%A0%84%EA%B8%B0-%EC%A0%95%EA%B8%B0%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/17-%EC%8B%9C%EC%84%A4%EB%AC%BC-%EC%86%8C%EB%B0%A9-%EC%A0%84%EA%B8%B0-%EC%A0%95%EA%B8%B0%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="시설물·소방·전기 정기안전점검표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/17-%EC%8B%9C%EC%84%A4%EB%AC%BC-%EC%86%8C%EB%B0%A9-%EC%A0%84%EA%B8%B0-%EC%A0%95%EA%B8%B0%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="시설물·소방·전기 정기안전점검표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/17-%EC%8B%9C%EC%84%A4%EB%AC%BC-%EC%86%8C%EB%B0%A9-%EC%A0%84%EA%B8%B0-%EC%A0%95%EA%B8%B0%EC%95%88%EC%A0%84%EC%A0%90%EA%B2%80%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -929,8 +1064,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/18-%ED%9B%84%EC%9B%90%EA%B8%88%ED%92%88-%EC%A0%91%EC%88%98-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EB%82%B4%EC%97%AD%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/18-%ED%9B%84%EC%9B%90%EA%B8%88%ED%92%88-%EC%A0%91%EC%88%98-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EB%82%B4%EC%97%AD%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="후원금품 접수 및 사용내역서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/18-%ED%9B%84%EC%9B%90%EA%B8%88%ED%92%88-%EC%A0%91%EC%88%98-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EB%82%B4%EC%97%AD%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="후원금품 접수 및 사용내역서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/18-%ED%9B%84%EC%9B%90%EA%B8%88%ED%92%88-%EC%A0%91%EC%88%98-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EB%82%B4%EC%97%AD%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -942,8 +1077,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/48-%EC%8B%9C%EC%84%A4-%EC%88%9C%ED%9A%8C-%ED%99%98%EA%B2%BD-%EA%B4%80%EB%A6%AC%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/48-%EC%8B%9C%EC%84%A4-%EC%88%9C%ED%9A%8C-%ED%99%98%EA%B2%BD-%EA%B4%80%EB%A6%AC%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="시설 순회·환경 관리일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/48-%EC%8B%9C%EC%84%A4-%EC%88%9C%ED%9A%8C-%ED%99%98%EA%B2%BD-%EA%B4%80%EB%A6%AC%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="시설 순회·환경 관리일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/48-%EC%8B%9C%EC%84%A4-%EC%88%9C%ED%9A%8C-%ED%99%98%EA%B2%BD-%EA%B4%80%EB%A6%AC%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -955,8 +1090,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/49-%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D-%EC%9C%84%ED%97%98%EC%9A%94%EC%9D%B8-%EA%B2%80%ED%86%A0%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/49-%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D-%EC%9C%84%ED%97%98%EC%9A%94%EC%9D%B8-%EA%B2%80%ED%86%A0%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="안전관리계획·위험요인 검토표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/49-%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D-%EC%9C%84%ED%97%98%EC%9A%94%EC%9D%B8-%EA%B2%80%ED%86%A0%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="안전관리계획·위험요인 검토표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/49-%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D-%EC%9C%84%ED%97%98%EC%9A%94%EC%9D%B8-%EA%B2%80%ED%86%A0%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -968,8 +1103,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/50-%EC%9E%AC%EB%82%9C%EB%8C%80%ED%94%BC-%EB%AA%A8%EC%9D%98%ED%9B%88%EB%A0%A8-%EA%B2%B0%EA%B3%BC%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/50-%EC%9E%AC%EB%82%9C%EB%8C%80%ED%94%BC-%EB%AA%A8%EC%9D%98%ED%9B%88%EB%A0%A8-%EA%B2%B0%EA%B3%BC%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="재난대피 모의훈련 결과서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/50-%EC%9E%AC%EB%82%9C%EB%8C%80%ED%94%BC-%EB%AA%A8%EC%9D%98%ED%9B%88%EB%A0%A8-%EA%B2%B0%EA%B3%BC%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="재난대피 모의훈련 결과서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/50-%EC%9E%AC%EB%82%9C%EB%8C%80%ED%94%BC-%EB%AA%A8%EC%9D%98%ED%9B%88%EB%A0%A8-%EA%B2%B0%EA%B3%BC%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -981,8 +1116,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/51-%EC%84%A4%EB%B9%84-%ED%95%98%EC%9E%90-%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98-%EC%9D%B4%EB%A0%A5%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/51-%EC%84%A4%EB%B9%84-%ED%95%98%EC%9E%90-%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98-%EC%9D%B4%EB%A0%A5%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="설비 하자·유지보수 이력서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/51-%EC%84%A4%EB%B9%84-%ED%95%98%EC%9E%90-%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98-%EC%9D%B4%EB%A0%A5%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="설비 하자·유지보수 이력서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/51-%EC%84%A4%EB%B9%84-%ED%95%98%EC%9E%90-%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98-%EC%9D%B4%EB%A0%A5%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -994,8 +1129,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/52-%EB%B9%84%ED%92%88-%EC%88%98%EB%B6%88-%EB%82%B4%EC%9A%A9%EC%97%B0%EC%88%98-%EA%B4%80%EB%A6%AC%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/52-%EB%B9%84%ED%92%88-%EC%88%98%EB%B6%88-%EB%82%B4%EC%9A%A9%EC%97%B0%EC%88%98-%EA%B4%80%EB%A6%AC%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="비품 수불·내용연수 관리표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/52-%EB%B9%84%ED%92%88-%EC%88%98%EB%B6%88-%EB%82%B4%EC%9A%A9%EC%97%B0%EC%88%98-%EA%B4%80%EB%A6%AC%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="비품 수불·내용연수 관리표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/52-%EB%B9%84%ED%92%88-%EC%88%98%EB%B6%88-%EB%82%B4%EC%9A%A9%EC%97%B0%EC%88%98-%EA%B4%80%EB%A6%AC%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       </ul>
@@ -1017,8 +1152,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/19-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%9D%BC%EC%83%81%EC%83%9D%ED%99%9C-%EC%BC%80%EC%96%B4%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/19-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%9D%BC%EC%83%81%EC%83%9D%ED%99%9C-%EC%BC%80%EC%96%B4%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="이용인 일상생활 케어일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/19-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%9D%BC%EC%83%81%EC%83%9D%ED%99%9C-%EC%BC%80%EC%96%B4%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="이용인 일상생활 케어일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/19-%EC%9D%B4%EC%9A%A9%EC%9D%B8-%EC%9D%BC%EC%83%81%EC%83%9D%ED%99%9C-%EC%BC%80%EC%96%B4%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1030,8 +1165,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/20-%EB%82%99%EC%83%81-%EC%9A%95%EC%B0%BD-%EC%98%88%EB%B0%A9-%EC%B2%B4%EC%9C%84%EB%B3%80%EA%B2%BD-%EA%B4%80%EC%B0%B0%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/20-%EB%82%99%EC%83%81-%EC%9A%95%EC%B0%BD-%EC%98%88%EB%B0%A9-%EC%B2%B4%EC%9C%84%EB%B3%80%EA%B2%BD-%EA%B4%80%EC%B0%B0%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="낙상·욕창 예방 체위변경 관찰표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/20-%EB%82%99%EC%83%81-%EC%9A%95%EC%B0%BD-%EC%98%88%EB%B0%A9-%EC%B2%B4%EC%9C%84%EB%B3%80%EA%B2%BD-%EA%B4%80%EC%B0%B0%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="낙상·욕창 예방 체위변경 관찰표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/20-%EB%82%99%EC%83%81-%EC%9A%95%EC%B0%BD-%EC%98%88%EB%B0%A9-%EC%B2%B4%EC%9C%84%EB%B3%80%EA%B2%BD-%EA%B4%80%EC%B0%B0%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1043,8 +1178,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/21-%EA%B8%8D%EC%A0%95%EC%A0%81-%ED%96%89%EB%8F%99%EC%A7%80%EC%9B%90-PBS-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/21-%EA%B8%8D%EC%A0%95%EC%A0%81-%ED%96%89%EB%8F%99%EC%A7%80%EC%9B%90-PBS-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="긍정적 행동지원(PBS) 관찰기록지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/21-%EA%B8%8D%EC%A0%95%EC%A0%81-%ED%96%89%EB%8F%99%EC%A7%80%EC%9B%90-PBS-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="긍정적 행동지원(PBS) 관찰기록지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/21-%EA%B8%8D%EC%A0%95%EC%A0%81-%ED%96%89%EB%8F%99%EC%A7%80%EC%9B%90-PBS-%EA%B4%80%EC%B0%B0%EA%B8%B0%EB%A1%9D%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1056,8 +1191,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/53-%EC%9E%85%EC%86%8C-%EC%83%81%EB%8B%B4-%EC%9D%B4%EC%9A%A9-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/53-%EC%9E%85%EC%86%8C-%EC%83%81%EB%8B%B4-%EC%9D%B4%EC%9A%A9-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="입소 상담·이용 결정 기록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/53-%EC%9E%85%EC%86%8C-%EC%83%81%EB%8B%B4-%EC%9D%B4%EC%9A%A9-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="입소 상담·이용 결정 기록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/53-%EC%9E%85%EC%86%8C-%EC%83%81%EB%8B%B4-%EC%9D%B4%EC%9A%A9-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1069,8 +1204,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/54-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90-%EC%A0%90%EA%B2%80-%EC%82%AC%EB%A1%80%ED%9A%8C%EC%9D%98%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/54-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90-%EC%A0%90%EA%B2%80-%EC%82%AC%EB%A1%80%ED%9A%8C%EC%9D%98%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="개별지원 점검·사례회의록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/54-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90-%EC%A0%90%EA%B2%80-%EC%82%AC%EB%A1%80%ED%9A%8C%EC%9D%98%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="개별지원 점검·사례회의록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/54-%EA%B0%9C%EB%B3%84%EC%A7%80%EC%9B%90-%EC%A0%90%EA%B2%80-%EC%82%AC%EB%A1%80%ED%9A%8C%EC%9D%98%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1082,8 +1217,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/55-%EA%B0%80%EC%A1%B1-%EA%B4%80%EA%B3%84%EB%A7%9D-%EC%A7%80%EC%9B%90-%EB%B0%8F-%EC%83%81%EB%8B%B4%EC%9D%BC%EC%A7%80.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/55-%EA%B0%80%EC%A1%B1-%EA%B4%80%EA%B3%84%EB%A7%9D-%EC%A7%80%EC%9B%90-%EB%B0%8F-%EC%83%81%EB%8B%B4%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="가족·관계망 지원 및 상담일지 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/55-%EA%B0%80%EC%A1%B1-%EA%B4%80%EA%B3%84%EB%A7%9D-%EC%A7%80%EC%9B%90-%EB%B0%8F-%EC%83%81%EB%8B%B4%EC%9D%BC%EC%A7%80.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="가족·관계망 지원 및 상담일지 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/55-%EA%B0%80%EC%A1%B1-%EA%B4%80%EA%B3%84%EB%A7%9D-%EC%A7%80%EC%9B%90-%EB%B0%8F-%EC%83%81%EB%8B%B4%EC%9D%BC%EC%A7%80.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1095,8 +1230,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/56-%EA%B0%9C%EC%9D%B8-%EA%B8%88%EC%A0%84%EA%B4%80%EB%A6%AC-%EC%B6%9C%EB%82%A9-%ED%99%95%EC%9D%B8%ED%91%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/56-%EA%B0%9C%EC%9D%B8-%EA%B8%88%EC%A0%84%EA%B4%80%EB%A6%AC-%EC%B6%9C%EB%82%A9-%ED%99%95%EC%9D%B8%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="개인 금전관리·출납 확인표 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/56-%EA%B0%9C%EC%9D%B8-%EA%B8%88%EC%A0%84%EA%B4%80%EB%A6%AC-%EC%B6%9C%EB%82%A9-%ED%99%95%EC%9D%B8%ED%91%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="개인 금전관리·출납 확인표 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/56-%EA%B0%9C%EC%9D%B8-%EA%B8%88%EC%A0%84%EA%B4%80%EB%A6%AC-%EC%B6%9C%EB%82%A9-%ED%99%95%EC%9D%B8%ED%91%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1108,8 +1243,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/57-%EC%9E%90%EB%A6%BD%EC%83%9D%ED%99%9C-%EA%B8%88%EC%A0%84-%EC%97%AD%EB%9F%89-%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/57-%EC%9E%90%EB%A6%BD%EC%83%9D%ED%99%9C-%EA%B8%88%EC%A0%84-%EC%97%AD%EB%9F%89-%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="자립생활·금전 역량 지원계획 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/57-%EC%9E%90%EB%A6%BD%EC%83%9D%ED%99%9C-%EA%B8%88%EC%A0%84-%EC%97%AD%EB%9F%89-%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="자립생활·금전 역량 지원계획 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/57-%EC%9E%90%EB%A6%BD%EC%83%9D%ED%99%9C-%EA%B8%88%EC%A0%84-%EC%97%AD%EB%9F%89-%EC%A7%80%EC%9B%90%EA%B3%84%ED%9A%8D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1121,8 +1256,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/58-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EC%9E%90%EC%B9%98%ED%9A%8C%EC%9D%98-%EC%84%A0%ED%83%9D%EA%B6%8C-%EA%B8%B0%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/58-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EC%9E%90%EC%B9%98%ED%9A%8C%EC%9D%98-%EC%84%A0%ED%83%9D%EA%B6%8C-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="이용자 자치회의·선택권 기록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/58-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EC%9E%90%EC%B9%98%ED%9A%8C%EC%9D%98-%EC%84%A0%ED%83%9D%EA%B6%8C-%EA%B8%B0%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="이용자 자치회의·선택권 기록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/58-%EC%9D%B4%EC%9A%A9%EC%9E%90-%EC%9E%90%EC%B9%98%ED%9A%8C%EC%9D%98-%EC%84%A0%ED%83%9D%EA%B6%8C-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1134,8 +1269,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/59-%EA%B6%8C%EC%9D%B5%EC%98%B9%ED%98%B8-%EC%A7%80%EC%9B%90-%EC%A2%85%EA%B2%B0-%EA%B8%B0%EB%A1%9D.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/59-%EA%B6%8C%EC%9D%B5%EC%98%B9%ED%98%B8-%EC%A7%80%EC%9B%90-%EC%A2%85%EA%B2%B0-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="권익옹호 지원·종결 기록 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/59-%EA%B6%8C%EC%9D%B5%EC%98%B9%ED%98%B8-%EC%A7%80%EC%9B%90-%EC%A2%85%EA%B2%B0-%EA%B8%B0%EB%A1%9D.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="권익옹호 지원·종결 기록 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/59-%EA%B6%8C%EC%9D%B5%EC%98%B9%ED%98%B8-%EC%A7%80%EC%9B%90-%EC%A2%85%EA%B2%B0-%EA%B8%B0%EB%A1%9D.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       <li class="form-item">
@@ -1147,8 +1282,8 @@ section[id]{scroll-margin-top:58px}
           </div>
         </div>
         <div class="form-btns">
-          <a class="btn btn-doc" href="files/disability-forms/60-%EC%9D%B4%EC%9A%A9%EC%A2%85%EB%A3%8C-%EC%82%AC%ED%9B%84%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D%EC%84%9C.docx" download><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
-          <a class="btn btn-pdf" href="files/disability-forms/60-%EC%9D%B4%EC%9A%A9%EC%A2%85%EB%A3%8C-%EC%82%AC%ED%9B%84%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
+          <a class="btn btn-doc" aria-label="이용종료·사후지원 기록서 Word 내려받기" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/60-%EC%9D%B4%EC%9A%A9%EC%A2%85%EB%A3%8C-%EC%82%AC%ED%9B%84%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D%EC%84%9C.docx" download=""><span class="btn-ico" aria-hidden="true">W</span>Word 받기</a>
+          <a class="btn btn-pdf" aria-label="이용종료·사후지원 기록서 PDF 보기 (새 창)" href="https://ban810512-netizen.github.io/inae1/files/disability-forms/60-%EC%9D%B4%EC%9A%A9%EC%A2%85%EB%A3%8C-%EC%82%AC%ED%9B%84%EC%A7%80%EC%9B%90-%EA%B8%B0%EB%A1%9D%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">P</span>PDF 보기</a>
         </div>
       </li>
       </ul>
@@ -1164,6 +1299,7 @@ section[id]{scroll-margin-top:58px}
     <strong>산청인애노인통합지원센터 · 살피소</strong>
     <p>경남 산청군 산청읍 산청대로1381번길 17 · 돌봄 상담 <a href="tel:055-973-8642">055-973-8642</a> · <span class="nowrap">보건복지상담센터 129</span></p>
     <p>살피소가 자체 제작한 참고자료이며 법정·지자체 지정서식을 대체하지 않습니다. · 기준일 2026. 12. 20.</p>
+    <p><a class="footer-home" href="https://ban810512-netizen.github.io/inae1/index.html">← 살피소 통합 홈페이지로 돌아가기</a></p>
   </div>
 </footer>
 
@@ -1175,5 +1311,92 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
-</body>
-</html>
+
+
+
+<script>
+(function () {
+  'use strict';
+  var panel = document.getElementById('facility-finder');
+  var form = document.getElementById('facility-search');
+  var keyword = document.getElementById('form-keyword');
+  var select = document.getElementById('form-category');
+  var status = document.getElementById('form-search-status');
+  var empty = document.getElementById('facility-empty');
+  var sections = Array.from(document.querySelectorAll('#facility-areas > details.area'));
+  if (!panel || !form || !keyword || !select || !status || !sections.length) return;
+  // No user input is stored or uploaded; all matches run on the existing local list.
+  function normalize(value) {
+    return String(value || '').normalize('NFKC').toLocaleLowerCase('ko').replace(/[^\p{L}\p{N}]/gu, '');
+  }
+  var records = sections.map(function (area, index) {
+    var name = area.querySelector('.area-name').textContent.trim();
+    var countLabel = area.querySelector('.area-count');
+    var items = Array.from(area.querySelectorAll('.form-item')).map(function (element) {
+      return {element:element, match:normalize(name + ' ' + element.textContent)};
+    });
+    var option = document.createElement('option');
+    option.value = String(index);
+    option.textContent = name + ' (' + items.length + '종)';
+    select.appendChild(option);
+    return {area:area, name:name, countLabel:countLabel, items:items, initialOpen:area.open};
+  });
+  var total = records.reduce(function(sum, record) {return sum + record.items.length;}, 0);
+  function filter() {
+    var terms = keyword.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    var category = select.value;
+    var active = terms.length > 0 || category !== '';
+    var matches = 0;
+    records.forEach(function (record, i) {
+      var categoryOk = category === '' || String(i) === category;
+      var hits = 0;
+      record.items.forEach(function (item) {
+        var visible = categoryOk && terms.every(function (term) {return item.match.includes(term);});
+        item.element.hidden = !visible;
+        if (visible) hits++;
+      });
+      matches += hits;
+      record.area.hidden = hits === 0;
+      if (record.countLabel) record.countLabel.textContent = active ? hits + ' / ' + record.items.length + '종' : record.items.length + '종';
+      if (active) record.area.open = hits > 0;
+      else record.area.open = record.initialOpen;
+    });
+    empty.hidden = matches !== 0;
+    status.textContent = matches === 0 ? '검색 결과 0종' : (active ? total + '종 중 ' + matches + '종을 찾았습니다.' : total + '종의 서식을 찾았습니다.');
+  }
+  function reset() {
+    keyword.value = '';
+    select.value = '';
+    filter();
+    keyword.focus();
+  }
+  keyword.addEventListener('input', filter);
+  select.addEventListener('change', filter);
+  form.addEventListener('submit', function (event) {event.preventDefault(); filter();});
+  form.addEventListener('reset', function (event) {event.preventDefault(); reset();});
+  document.getElementById('form-empty-reset').addEventListener('click', reset);
+  keyword.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && keyword.value) {event.preventDefault(); keyword.value=''; filter();}
+  });
+  // Preview and deployed site both jump within the current page; original hrefs stay intact.
+  document.querySelectorAll('a[href*="forms.html#"]').forEach(function (link) {
+    link.addEventListener('click', function(event) {
+      var fragment = new URL(link.href).hash.slice(1);
+      var target = document.getElementById(fragment);
+      if (target && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        if (location.hash !== '#' + fragment) history.pushState(null, '', '#' + fragment);
+        target.scrollIntoView();
+        if (link.classList.contains('skip')) {
+          target.setAttribute('tabindex', '-1');
+          target.focus({preventScroll:true});
+        }
+      }
+    });
+  });
+  filter();
+  panel.hidden = false;
+})();
+</script>
+
+</body></html>
