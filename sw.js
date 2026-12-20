@@ -8,9 +8,12 @@ const CORE_ASSETS = [
   './index.html',
   './forms.html',
   './top5.html',
+  './radio.html',
   './manifest.json',
   './assets/icon-192.png',
-  './assets/icon-512.png'
+  './assets/icon-512.png',
+  './assets/radio-01-card.jpg',
+  './assets/radio-01-thumb.jpg'
 ];
 
 self.addEventListener('install', (event) => {
