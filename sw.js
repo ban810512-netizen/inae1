@@ -3,7 +3,7 @@
 const PREFIX = 'salpiso-portal-';
 const CACHE_NAME = PREFIX + 'v3';
 const CORE = [
-  './', './index.html', './forms.html', './top5.html', './radio.html', './notes.html',
+  './', './index.html', './forms.html', './grants.html', './top5.html', './radio.html', './notes.html',
   './planner.html', './note-meal.html', './note-choice.html', './note-meeting.html', './note-review.html', './note-family.html', './note-visit.html', './note-record.html',
   './feed.xml', './sitemap.xml',
   './manifest.json', './assets/icon-192.png', './assets/icon-512.png',

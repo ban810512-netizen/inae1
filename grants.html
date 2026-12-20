@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#194b37">
+  <meta name="referrer" content="no-referrer">
+  <title>복지 공모사업 | 살피소</title>
+  <link rel="canonical" href="https://ban810512-netizen.github.io/inae1/grants.html">
+  <meta name="description" content="전국 사회복지기관 공모·지원사업을 검색하고 노인 돌봄, 경남, 마감 임박 공고와 신청 원문을 확인하세요.">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{--ink:#172f26;--green:#174b38;--muted:#50645b;--line:#dde6df;--pale:#eef5ef}
+body{font:1rem/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:white;margin:0;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+a,button,input{font:inherit;letter-spacing:inherit;color:inherit}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,.search:focus-within{outline:3px solid #ba600f;outline-offset:3px}
+button,a{touch-action:manipulation}
+button{cursor:pointer;border:none;background:var(--pale);color:var(--green);border-radius:12px;min-height:44px;font-weight:680;padding:8px 12px}
+button:disabled{opacity:.5;cursor:default}
+svg{flex:none}
+.wrap{width:min(740px,100% - 36px);margin:auto}
+.bar,.line,.home,#refresh,.search,#pages,.meta{display:flex;align-items:center;gap:10px}
+.bar,.line,.meta{justify-content:space-between}
+header{border-bottom:1px solid var(--line);color:var(--green);padding-top:env(safe-area-inset-top)}
+.bar{min-height:62px}
+.home{font-size:1.32rem;font-weight:840}
+.home img{border-radius:11px}
+.back,footer a{font-weight:690;padding:11px 0}
+#browse{padding-top:22px}
+#refresh{gap:5px;font-size:.94rem}
+h1,h2,p,ul{margin:0}
+h1{font-size:clamp(1.55rem,6vw,2rem);line-height:1.24;letter-spacing:-.05em}
+h2{font-size:1.18rem}
+#status,.caption,.note,.direct p,footer,#empty{color:var(--muted)}
+#status{margin:6px 0 16px;font-size:.94rem;font-variant-numeric:tabular-nums}
+#status.problem{color:#8a4307}
+.search{border:1px solid #a2b7ab;color:var(--green);border-radius:14px;padding:0 14px}
+input{background:none;outline:0;width:100%;padding:0;min-height:50px;border:0;font-size:1.05rem}
+input::placeholder{color:#56695e}
+.filters{margin-top:12px;display:grid;grid-template-columns:.73fr 1.22fr .76fr 1.22fr;gap:7px}
+.filters button{font-size:1rem;padding:7px 1px}
+.filters [aria-pressed=true]{background:var(--green);color:#fff}
+.caption{margin-top:22px;font-size:.91rem;border-bottom:2px solid var(--green);padding:0 0 9px}
+#count{font-size:1.06rem;color:var(--green)}
+#list{padding:0;list-style:none}
+#list li{border-bottom:1px solid var(--line)}
+#list a{display:block;padding:17px 0 15px}
+#list a:hover .name,.sources a:hover{text-decoration:underline}
+.meta{flex-wrap:wrap;gap:6px 12px;font-weight:670;color:var(--green);font-size:.95rem}
+.date{font-variant-numeric:tabular-nums;background:var(--pale);border-radius:7px;padding:3px 8px;font-size:.89rem;line-height:1.35}
+.urgent{color:#91430c;background:#fff0df}
+.name{display:block;font-size:1.18rem;line-height:1.38;margin:7px 0 4px;font-weight:775;letter-spacing:-.035em}
+.note{font-size:.99rem}
+.go{display:block;margin-top:7px;color:var(--green);font-weight:680;font-size:.92rem}
+#pages{margin:20px 0 0;gap:22px;justify-content:center}
+#empty{padding:25px 0 10px}
+.direct{padding:18px clamp(12px,3vw,24px);margin:30px 0;background:#f3f7f3;border-radius:18px}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:8px 0 16px}
+.sources a{display:flex;align-items:center;gap:3px;min-height:48px;border-bottom:1px solid #d4dfd7;font-weight:690;color:var(--green)}
+.sources a:after{content:"↗";margin-left:auto}
+.direct p{font-size:.93rem;margin-top:8px;line-height:1.6}
+.direct p a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:4px 0 calc(20px + env(safe-area-inset-bottom))}
+@media(max-width:370px){.wrap{width:calc(100% - 28px)}.filters{gap:5px}.filters button,.sources a{font-size:.93rem}.sources{gap:0 9px}.meta{font-size:.9rem}#refresh{padding:8px}.name{font-size:1.1rem}}
+@media(max-width:340px){.sources{grid-template-columns:1fr}}
+@media(min-width:680px){.sources{grid-template-columns:repeat(3,1fr)}#list a{padding-inline:8px}.go{text-align:right;margin-top:2px}}
+  </style>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+ <a href="./" class="home"><img alt="" width="36" height="36" src="assets/icon-192.png">살피소</a>
+ <a class="back" href="./">← 홈으로</a>
+</div></header>
+<main class="wrap">
+ <section id="browse" aria-labelledby="title">
+  <div class="line"><h1 id="title">복지 공모사업</h1>
+   <button id="refresh" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M21 10a9 9 0 1 0-2 8"/></svg>새로고침</button>
+  </div>
+  <div id="status" role="status"></div>
+  <div id="tools" hidden>
+   <label class="search"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input id="q" type="search" placeholder="사업명이나 기관명 검색" aria-label="사업명 또는 기관명" autocomplete="off" maxlength="90"></label>
+   <div class="filters" role="group" aria-label="공모사업 분류">
+    <button data-filter="all" aria-pressed="true">전체</button>
+    <button data-filter="care" aria-pressed="false">노인·돌봄</button>
+    <button data-filter="gn" aria-pressed="false">경남</button>
+    <button data-filter="due" aria-pressed="false">7일 이내</button>
+   </div>
+  </div>
+ </section>
+ <section aria-label="검색 결과" id="results">
+  <div class="line caption"><strong id="count" aria-live="polite"></strong><span id="hint"></span></div>
+  <ul id="list"></ul>
+  <p id="empty" hidden>해당 공고를 찾지 못했습니다. 다른 검색어나 아래 기관별 공고를 확인해 주세요.</p>
+  <button id="reset" hidden>전체 공고 보기</button>
+  <nav id="pages" aria-label="공모 목록 페이지" hidden><button id="prev">← 이전</button><span id="pageNo"></span><button id="next">다음 →</button></nav>
+ </section>
+ <noscript>자동 목록을 보려면 자바스크립트를 켜 주세요. 아래 기관에서 직접 확인하실 수도 있습니다.</noscript>
+ <section class="direct" aria-labelledby="sources"><h2 id="sources">기관별 공고 바로가기</h2>
+ <div class="sources">
+ <a href="https://gn.pass.or.kr/sub07/sub01_01.php">경남사회서비스원</a>
+ <a href="https://www.gpcsw.or.kr/bbs/board.php?bo_table=07_02_02&amp;sfl=wr_subject&amp;stx=%EA%B3%B5%EB%AA%A8%20%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85&amp;sop=or">경남사회복지협의회</a>
+ <a href="https://csrhub.chest.or.kr/funds/chest">사랑의열매</a>
+ <a href="https://www.wooyang.org/News/">우양재단</a>
+ <a href="https://www.bokji.net/not/biz/01.bokji">복지넷</a>
+ <a href="https://change.beautifulfund.org/apply/">아름다운재단</a>
+ </div>
+ <p>자동 목록은 <a href="https://gongmo.happykids.or.kr/">공모나루</a>가 매일 오전 8시에 모은 공고를 불러옵니다. 경남 등 일부 공고는 살피소에서 별도로 확인해 싣습니다.</p>
+ <p>날짜는 한국 시간 기준입니다. 접수 시간, 조기 마감과 신청 자격은 주관 기관의 원문을 확인하세요.</p>
+ </section>
+</main>
+<footer class="wrap line"><a href="./">살피소 홈</a><a href="#top">맨 위로 ↑</a></footer>
+<script>
+'use strict';
+// Overrides are limited to a specific notice. Its original deadline takes precedence over an estimate.
+const originals = [
+ {replace:['bokjinet:33319'],org:'우천복지재단',title:'2026년 2차 위기지원사업',deadline:'2026-12-22',cutoff:'18:00',postedAt:'2026-12-03',note:'위기 가구 지원 · 사회복지기관을 통해 신청',url:'https://www.woocheon.or.kr/notices/?bmode=view&idx=176708016'},
+ {org:'경남사회서비스원',title:'2027년 상반기 대체인력 순환근무지 신청',region:'경남',deadline:'2026-12-29',postedAt:'2026-12-15',note:'경남 사회복지시설 인력 지원 · 어린이집과 장기요양기관 제외',url:'https://gn.pass.or.kr/sub07/sub01_01.php?bbsData=bm89MjY1%7C%7C&code=070101&gubunx=&m2=&mode=view&page=1&search=&searchstring='},
+ {replace:['wish:111850'],org:'대한사회복지회',title:'2027년 1분기 위기가정 지원사업',deadline:'2026-12-31',postedAt:'2026-11-30',note:'2인 이상 저소득 가정 · 방송 등 초상권 동의 필요',url:'https://kws.or.kr/news/notice.asp?idx=30100&mode=view&page=1&pageSize=10&search=0&searchStr=&serboardsort=1'},
+ {replace:['wish:111687','bokjinet:33257'],org:'사랑의열매',title:'배분사업 아이디어 공모전',deadline:'2027-01-15',postedAt:'2026-11-16',note:'개인·팀·기관이 참여하는 아이디어 공모전',url:'https://www.chest-contest.co.kr/mobile/info.asp'}
+].map(x=>({...x,official:true}));
+const mapped=new Set(originals.flatMap(x=>x.replace||[]));
+const byId=id=>document.getElementById(id);
+const clean=s=>String(s||'').normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+const nice=s=>typeof s==='string'?s.replace(/\s+/g,' ').trim().slice(0,320):'';
+const kst=t=>new Date(t+9*3600000).toISOString();
+const DAY=86400000;
+function day(s){
+ if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s))return null;
+ const t=Date.parse(s+'T00:00:00Z');
+ return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s ? t/DAY:null;
+}
+const hosts=new Set(['www.bokji.net','proposal.chest.or.kr','wish.welfare.seoul.kr','change.beautifulfund.org','www.bokjibank.or.kr']);
+function readFeed(raw){
+ // Treat the feed only as JSON data. Never load or execute third-party JavaScript.
+ const text=raw.trim().replace(/^window\.PROPOSALS\s*=\s*/,'').replace(/;\s*$/,'');
+ const d=JSON.parse(text);
+ if(!Array.isArray(d.items)||!Number.isFinite(Date.parse(d.collectedAt))||!d.items.length)throw Error();
+ const rows=[];
+ for(const x of d.items.slice(0,5000)){
+   if(!x||x.kind!=='공모·지원'||mapped.has(x.id)||!nice(x.title)||typeof x.url!=='string')continue;
+   let u;try{u=new URL(x.url)}catch{continue}
+   if(u.protocol!=='https:'||!hosts.has(u.hostname)||u.username||u.password||u.port||u.href.length>2500)continue;
+   const title=nice(x.title),region=nice(x.region);
+   if(/^\[(?:EVENT|이벤트)\]/i.test(title))continue;
+   if(/선정\s*(결과|발표)|결과\s*발표|모집\s*종료|접수\s*종료|접수\s*마감되었습니다/.test(title))continue;
+   rows.push({title,region,org:nice(x.org)||nice(x.source),source:nice(x.source),
+     targets:Array.isArray(x.targets)?x.targets.map(nice):[],
+     url:u.href,portal:u.hostname==='proposal.chest.or.kr' && u.pathname==='/'&&!u.search,
+     deadline:day(x.deadline)!==null?x.deadline:null,estimated:!!x.deadlineEstimated,
+     postedAt:day(x.postedAt)!==null?x.postedAt:x.firstSeen,seen:x.lastSeen});
+ }
+ if(!rows.length)throw Error();
+ return {rows,collected:Date.parse(d.collectedAt),partial:Array.isArray(d.report)&&d.report.some(r=>r&&r.ok===false)};
+}
+const filters=Array.from(document.querySelectorAll('[data-filter]'));
+const list=byId('list'),query=byId('q'),refresh=byId('refresh'),statusLine=byId('status');
+let active='all',current=0,feed=null,attempt=0,lastDay='',lastClock='';
+const size=6;
+function pick(now){
+ const iso=kst(now),today=day(iso.slice(0,10)),clock=iso.slice(11,16);
+ lastDay=iso.slice(0,10);lastClock=clock;
+ const words=query.value.trim().split(/\s+/).map(clean).filter(Boolean);
+ const urls=new Set(),titles=new Set(),out=[];
+ for(const x of [...originals,...(feed?feed.rows:[])]){
+   const {title,org,region='',note='',source='',targets=[]}=x;
+   const end=day(x.deadline),post=day(x.postedAt),seen=day(x.seen);
+   const left=end===null?null:end-today;
+   if(post!==null&&post>today)continue;
+   if(left!==null&&(left<0||(left===0&&x.cutoff&&clock>=x.cutoff)))continue;
+   if(left===null&&(post===null||today-post>21))continue;
+   if(!x.official&&left===null&&seen!==null&&today-seen>7)continue;
+   const key=clean(title)+'|'+clean(org)+'|'+clean(region);
+   if(titles.has(key)||(!x.portal&&urls.has(x.url)))continue;
+   titles.add(key);urls.add(x.url);
+   const subject=clean([title,region,org,source,note,...targets].join(' '));
+   const care=/노인|어르신|노년|고령|시니어|독거|재가|돌봄|치매|경로당|요양|노인맞춤/.test(clean([title,...targets].join(' ')));
+   const gn=/경상남도|경남|산청/.test(clean([title,region,org].join(' ')));
+   const urgent=left!==null&&left<=7&&!x.estimated;
+   if(active==='care'&&!care||active==='gn'&&!gn||active==='due'&&!urgent)continue;
+   if(!words.every(w=>subject.includes(w)))continue;
+   out.push({...x,left,urgent,order:x.official?0:left===null?3:x.estimated?2:1});
+ }
+ return out.sort((a,b)=>a.order-b.order||(a.left??99999)-(b.left??99999)||String(b.postedAt).localeCompare(String(a.postedAt)));
+}
+function element(tag,cls,text){
+ const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;
+}
+function card(x){
+ const li=document.createElement('li'),a=document.createElement('a');
+ a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';
+ const row=element('div','meta',''),d=x.deadline;
+ let label=d?d.slice(5).replace('-','.'):'마감일 확인';
+ if(d&&lastDay.slice(0,4)!==d.slice(0,4))label=d.replaceAll('-','.');
+ if(x.cutoff)label+=' '+x.cutoff;
+ if(d&&x.estimated)label+=' 추정';
+ else if(d)label+=x.left===0?' 오늘 마감':x.urgent?' · D-'+x.left:' 마감';
+ const org=[x.region&&!x.org.includes(x.region)?x.region:'',x.org].filter(Boolean).join(' · ');
+ row.append(element('span','org',org),element('span',x.urgent?'date urgent':'date',label));
+ a.append(row,element('strong','name',x.title));
+ if(x.note)a.append(element('div','note',x.note));
+ let footer=x.official?'기관 원문':x.portal?'사랑의열매에서 공고명 검색':(x.source||'공고')+'에서 확인';
+ if(!x.official&&(x.estimated||!d))footer='접수 여부 확인 · '+footer;
+ a.append(element('span','go',footer+' ↗'));
+ li.append(a);return li;
+}
+function render(jump=false){
+ const items=pick(Date.now()),pages=Math.ceil(items.length/size);
+ current=Math.min(current,Math.max(pages-1,0));
+ const view=items.slice(current*size,(current+1)*size);
+ list.replaceChildren(...view.map(card));
+ byId('count').textContent='공고 '+items.length+'건';
+ byId('hint').textContent=items.some(x=>x.official)?'기관 원문 확인분 우선':items.length?'마감일순':'';
+ byId('empty').hidden=!!items.length;
+ byId('reset').hidden=!!items.length||(!query.value&&active==='all');
+ byId('pages').hidden=pages<=1;
+ byId('pageNo').textContent=(current+1)+' / '+pages;
+ byId('prev').disabled=current===0;byId('next').disabled=current>=pages-1;
+ if(jump&&list.firstChild){list.firstChild.firstChild.focus({preventScroll:true});byId('results').scrollIntoView()}
+}
+function select(id){
+ active=id;current=0;
+ for(const b of filters)b.setAttribute('aria-pressed',String(b.dataset.filter===active));
+ render();
+}
+function report(failed){
+ statusLine.classList.toggle('problem',failed);
+ if(!feed){statusLine.textContent='새 공고를 불러오지 못했습니다. 별도로 확인한 공고만 표시합니다.';return}
+ const t=kst(feed.collected),dt=t.slice(0,10).replaceAll('-','.')+' '+t.slice(11,16);
+ statusLine.textContent=(failed?'갱신 실패 · 이전 자료 표시 · ':'')+'공모나루 '+dt+' 수집'+(Date.now()-feed.collected>36*3600000?' · 최신 여부 확인 필요':'')+(feed.partial?' · 일부 출처 누락':'');
+}
+async function load(reset=true){
+ if(refresh.disabled)return;
+ attempt=Date.now();refresh.disabled=true;statusLine.textContent='새 공고를 확인하고 있습니다.';
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
+ try{
+  const res=await fetch('https://gongmo.happykids.or.kr/data.js',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  if(!res.ok)throw Error();
+  const raw=await res.text();
+  if(raw.length>5000000)throw Error();
+  feed=readFeed(raw);report(false);
+  if(reset)current=0;
+ }catch{report(true)}
+ finally{clearTimeout(timer);refresh.disabled=false;render()}
+}
+filters.forEach(b=>b.addEventListener('click',()=>select(b.dataset.filter)));
+byId('reset').addEventListener('click',()=>{query.value='';select('all');query.focus()});
+byId('prev').addEventListener('click',()=>{current--;render(true)});
+byId('next').addEventListener('click',()=>{current++;render(true)});
+query.addEventListener('input',()=>{current=0;render()});
+refresh.addEventListener('click',()=>load());
+function sync(){
+ if(document.hidden)return;
+ if(Date.now()-attempt>=900000){load(false);return}
+ const iso=kst(Date.now());
+ if(iso.slice(0,10)!==lastDay||originals.some(x=>x.cutoff&&x.deadline===lastDay&&lastClock<x.cutoff&&iso.slice(11,16)>=x.cutoff))render();
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
+window.addEventListener('online',()=>load(false));
+document.addEventListener('visibilitychange',sync);setInterval(sync,30000);
+byId('tools').hidden=refresh.hidden=false;
+render();load();
+</script>
+</body>
+</html>
+

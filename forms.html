@@ -285,6 +285,10 @@ section[id] { scroll-margin-top: 58px; }
 <meta name="twitter:description" content="살피소 자료실 — 어르신 활동 60종·실무자료실 35종·실무자 TOP 5 가이드와 작성 예시 3종, 그리고 장애인거주시설 실무 참고서식 60종(Word·PDF)을 한곳에서 내려받는 통합 자료실입니다.">
 <meta name="twitter:image" content="https://ban810512-netizen.github.io/inae1/assets/practice-thumb.jpg">
 <style>
+#week-link{scroll-margin-top:90px;display:flex;align-items:center;gap:3px 12px;flex-wrap:wrap;min-height:46px;padding:9px 13px;margin-top:9px;border-radius:12px;background:var(--green-soft);font-size:.98rem;color:var(--green);line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
+#week-title{font-size:.92rem;font-weight:680}
+#week-name{flex:1 1 auto;font-weight:790}
+#week-link:hover strong{text-decoration:underline}
 .form-item:target{background:#eef7eb;box-shadow:inset 4px 0 #286143;border-radius:9px;padding-inline:12px}
 .form-item{scroll-margin-top:90px}.form-title{font-size:1.065rem}.form-meta,.form-desc,.form-when{font-size:.97rem}
 .form-title,.hub-card,.form-text,.form-info,.hub-card>span{min-width:0;overflow-wrap:anywhere}
@@ -346,6 +350,12 @@ section[id] { scroll-margin-top: 58px; }
         <span class="hub-arrow" aria-hidden="true">→</span>
       </a>
     </div>
+
+    <a id="week-link" href="https://salpiso-care.ban810512.chatgpt.site/activity-guides/memory-01">
+      <span id="week-title">이번 주 추천 활동</span>
+      <strong id="week-name">생활물건 짝맞추기 · 10분</strong>
+      <span aria-hidden="true">→</span>
+    </a>
 
     <div class="top5-box">
       <div class="top5-head">
@@ -1427,4 +1437,22 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
+<script>
+(function(){
+  const activities = [["생활물건 짝맞추기","10분","memory-01"],["우리 집 부엌 이야기","15분","memory-02"],["버스 타고 가던 길","15분","memory-03"],["계절 옷장 열기","10분","memory-04"],["시장 소리 떠올리기","15분","memory-05"],["손때 묻은 물건 소개","15분","memory-06"],["사진 없는 여행 엽서","20분","memory-07"],["어릴 적 놀이 보따리","15분","memory-08"],["달력 속 특별한 하루","10분","memory-09"],["내가 잘하는 일 한 가지","15분","memory-10"],["생활 낱말 찾기","10분","focus-01"],["모양 분류","10분","focus-02"],["식탁 그림 수 세기","10분","focus-03"],["둘 중 다른 것 찾기","10분","focus-04"],["색깔 줄무늬 이어가기","15분","focus-05"],["생활물건 한 가족","15분","focus-06"],["큰 글자 같은 말 찾기","10분","focus-07"],["탁자 위 자리 찾기","10분","focus-08"],["달라진 물건 알아보기","10분","focus-09"],["공통점 한 가지","15분","focus-10"],["수건 접어 작은 선물","10분","movement-01"],["탁자 위 손인사","10분","movement-02"],["큰 종이 부채 만들기","20분","movement-03"],["천천히 선 따라가기","10분","movement-04"],["가벼운 컵 자리 놓기","10분","movement-05"],["내 이름 작은 리듬","10분","movement-06"],["넓은 리본 산책길","15분","movement-07"],["큰 종이 조각 풍경","20분","movement-08"],["손바닥 꽃길","10분","movement-09"],["그림카드 뒤집어 인사","10분","movement-10"],["오늘의 마음날씨","10분","expression-01"],["색으로 쓰는 안부","15분","expression-02"],["고마움 꽃 한 송이","15분","expression-03"],["내가 편한 자리","10분","expression-04"],["오늘 하루 별명 짓기","10분","expression-05"],["나만의 큰 무늬","15분","expression-06"],["지금 듣고 싶은 말","10분","expression-07"],["향기 대신 떠올리는 풍경","15분","expression-08"],["창밖 한 장면 담기","15분","expression-09"],["나에게 주는 작은 상","10분","expression-10"],["장바구니 계산","15분","life-01"],["하루 순서 정하기","10분","life-02"],["날씨에 맞는 준비물","10분","life-03"],["약속 메모 읽기","15분","life-04"],["내 취향 카페 메뉴","15분","life-05"],["물건에게 자리 정해주기","15분","life-06"],["생활 표지 읽어보기","10분","life-07"],["안부전화 한 문장","10분","life-08"],["내일의 작은 할 일","15분","life-09"],["부탁과 거절 연습","15분","life-10"],["우리 이야기 빙고","15분","together-01"],["이름 대신 취향 소개","15분","together-02"],["우리 모임 선택회의","15분","together-03"],["한 문장 이야기 잇기","15분","together-04"],["함께 그리는 상상 마을","20분","together-05"],["함께 만드는 축하말","15분","together-06"],["질문 바구니","15분","together-07"],["우리의 한 장 색칠","20분","together-08"],["세대가 만나는 낱말 사전","15분","together-09"],["모임 끝 인사 한 바퀴","10분","together-10"]];
+  const weekLink=document.getElementById('week-link');
+  function showWeeklyActivity(){
+    // Rotate six categories every Monday in Korea.
+    const monday=Date.UTC(2026,11,14)-9*3600000;
+    const weeks=Math.floor((Date.now()-monday)/604800000);
+    const position=((weeks%60)+60)%60;
+    const [name,time,slug]=activities[(position%6)*10+Math.floor(position/6)];
+    weekLink.href='https://salpiso-care.ban810512.chatgpt.site/activity-guides/'+slug;
+    document.getElementById('week-name').textContent=name+' · '+time;
+  }
+  showWeeklyActivity();
+  window.addEventListener('pageshow',showWeeklyActivity);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)showWeeklyActivity()});
+})();
+</script>
 </body></html>
