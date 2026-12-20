@@ -1,62 +1,66 @@
-/* 살피소 포털 서비스워커 — 네트워크 우선(network-first)
-   · 온라인일 때는 항상 서버에서 최신 파일을 먼저 받아 보여 주고, 받은 응답을 캐시에 덮어 저장한다.
-   · 오프라인·통신 실패일 때만 캐시에 남은 마지막 버전을 보여 준다.
-   · 포털이 업데이트되면 폰 홈화면 앱(PWA)에서도 캐시 지연 없이 바로 최신 버전이 보인다. */
-const CACHE_NAME = 'salpiso-portal-v1';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './forms.html',
-  './top5.html',
-  './radio.html',
-  './manifest.json',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/radio-01-card.jpg',
-  './assets/radio-01-thumb.jpg'
+/* 살피소 포털 v2: 자체 경로의 공개 페이지 및 이미지에만 적용. */
+'use strict';
+const PREFIX = 'salpiso-portal-';
+const CACHE_NAME = PREFIX + 'v2';
+const CORE = [
+  './', './index.html', './forms.html', './top5.html', './radio.html',
+  './manifest.json', './assets/icon-192.png', './assets/icon-512.png',
+  './assets/hero-salpiso.jpg', './assets/radio-01-card.jpg',
+  './assets/radio-01-thumb.jpg', './assets/practice-thumb.jpg',
+  './assets/youtube-thumb.jpg', './assets/blog-thumb.jpg', './assets/insta-thumb.jpg'
 ];
-
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
-      .catch(() => {})
-  );
+const scope = new URL(self.registration.scope);
+function withinScope(url) {
+  return url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
+}
+function cacheable(req, res, url) {
+  if (!res || !res.ok || res.type === 'opaque' || res.redirected || !withinScope(url)) return false;
+  if (req.headers.has('authorization') || req.headers.has('range')) return false;
+  const cc = (res.headers.get('cache-control') || '').toLowerCase();
+  if (/(?:private|no-store)/.test(cc)) return false;
+  // Public portal documents and visuals only — never cache ZIP/DOCX/PDF or unrelated sites.
+  return req.mode === 'navigate' ||
+    /\.(?:html|css|js|json|png|jpe?g|webp|ico|svg)$/i.test(url.pathname);
+}
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.allSettled(CORE.map(path => cache.add(new Request(path, {cache:'reload'}))));
+    await self.skipWaiting();
+  })());
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    // Do not delete other projects' caches hosted on the same GitHub Pages origin.
+    await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener('fetch', (event) => {
+const offlineHtml = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>살피소 · 오프라인</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:42rem;margin:10vh auto;padding:1rem;color:#163a2a}a,button{display:inline-block;margin:8px 8px 8px 0;padding:12px 18px;border-radius:8px;background:#1b4332;color:white;font:inherit;border:0}</style></head><body><main><h1>인터넷 연결을 확인해주세요</h1><p>이 페이지는 아직 기기에 저장되지 않았습니다. 다시 연결한 뒤 이용하실 수 있습니다.</p><a href="${scope.pathname}">살피소 홈</a><button type="button" onclick="location.reload()">다시 시도</button></main></body></html>`;
+self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
-  let url;
-  try { url = new URL(req.url); } catch (e) { return; }
-  // 같은 출처(살피소 포털)만 처리. 외부 CDN·폰트·외부 링크는 브라우저 기본 처리.
-  if (url.origin !== self.location.origin) return;
-
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME)
-            .then((cache) => cache.put(req, copy))
-            .catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((cached) => {
-        if (cached) return cached;
-        if (req.mode === 'navigate') return caches.match('./index.html');
-        return new Response('', { status: 504, statusText: 'Offline' });
-      }))
-  );
+  const url = new URL(req.url);
+  if (!withinScope(url) || req.headers.has('authorization') || req.headers.has('range')) return;
+  // Downloads always use the network/ordinary browser handling.
+  if (url.pathname.startsWith(scope.pathname + 'files/') || /\.(?:zip|pdf|docx|xlsx|pptx)$/i.test(url.pathname)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      const res = await fetch(req, {cache:'no-cache'});
+      if (cacheable(req, res, url)) {
+        try { await cache.put(req, res.clone()); } catch (_) { /* storage may be unavailable */ }
+      }
+      return res;
+    } catch (_) {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      if (req.mode === 'navigate') {
+        return new Response(offlineHtml, {status:503, headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
+      }
+      return new Response('', {status:504, statusText:'Offline'});
+    }
+  })());
 });
