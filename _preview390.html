@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>390px preview (임시 검수용 · 검증 후 삭제)</title>
+<style>
+  body{margin:0;background:#94a3b8;font-family:sans-serif}
+  .grid{display:flex;flex-wrap:wrap;gap:12px;padding:12px;align-items:flex-start}
+  iframe{display:block;width:390px;height:844px;border:0;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+</style>
+<div class="grid">
+  <iframe id="a" title="index top" src="index.html"></iframe>
+  <iframe id="b" title="index shortcuts" src="index.html#shortcuts"></iframe>
+  <iframe id="c" title="forms facility" src="forms.html#facility"></iframe>
+  <iframe id="d" title="forms area 02" src="forms.html#facility"></iframe>
+</div>
+<script>
+  var d = document.getElementById('d');
+  d.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var doc = d.contentDocument;
+        var dets = doc.querySelectorAll('details.area');
+        for (var i = 0; i < dets.length; i++) dets[i].open = (i === 1);
+        doc.getElementById('facility').scrollIntoView();
+        d.contentWindow.scrollBy(0, 220);
+      } catch (e) {}
+    }, 700);
+  });
+</script>
+</html>
