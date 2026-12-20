@@ -3,7 +3,7 @@
 const PREFIX = 'salpiso-portal-';
 const CACHE_NAME = PREFIX + 'v2';
 const CORE = [
-  './', './index.html', './forms.html', './top5.html', './radio.html',
+  './', './index.html', './forms.html', './top5.html', './radio.html', './notes.html',
   './manifest.json', './assets/icon-192.png', './assets/icon-512.png',
   './assets/hero-salpiso.jpg', './assets/radio-01-card.jpg',
   './assets/radio-01-thumb.jpg', './assets/practice-thumb.jpg',
@@ -47,15 +47,15 @@ self.addEventListener('fetch', event => {
   // Downloads always use the network/ordinary browser handling.
   if (url.pathname.startsWith(scope.pathname + 'files/') || /\.(?:zip|pdf|docx|xlsx|pptx)$/i.test(url.pathname)) return;
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(CACHE_NAME).catch(() => null);
     try {
       const res = await fetch(req, {cache:'no-cache'});
-      if (cacheable(req, res, url)) {
+      if (cache && cacheable(req, res, url)) {
         try { await cache.put(req, res.clone()); } catch (_) { /* storage may be unavailable */ }
       }
       return res;
     } catch (_) {
-      const cached = await cache.match(req);
+      const cached = cache && await cache.match(req).catch(() => null);
       if (cached) return cached;
       if (req.mode === 'navigate') {
         return new Response(offlineHtml, {status:503, headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});

@@ -97,6 +97,10 @@ h2.warm::before { background:var(--amber); }
   .listen-box,.seg,.song-card,.talk-card,.note-box {box-shadow:none; break-inside:avoid}
 }
 
+ .cover a{position:relative;display:block}.playmark{position:absolute;inset:0;margin:auto;background:#12382be0;color:#fff;border:2px solid white;width:62px;height:62px;border-radius:100%;display:grid;place-items:center;box-shadow:0 2px 15px #0003;font-size:25px;padding-left:4px}
+.cover a:focus-visible{outline-offset:-4px}.seg .time{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0;border-radius:12px;background:var(--mint);text-underline-offset:3px}
+.seg.song .time{background:var(--amber-pale)}.seg .time:hover{background:var(--green);color:white}
+@media(max-width:430px){.top .row{flex-wrap:wrap;gap:8px}.word{white-space:normal}.listen-box{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -107,7 +111,7 @@ h2.warm::before { background:var(--amber); }
 <link rel="manifest" href="https://ban810512-netizen.github.io/inae1/manifest.json">
 <link rel="apple-touch-icon" href="https://ban810512-netizen.github.io/inae1/assets/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://ban810512-netizen.github.io/inae1/assets/icon-192.png">
-<meta name="description" content="살피소 아침 라디오 1회 — 좋은 아침입니다. 7080 포크·발라드 4곡과 DJ의 아침 건강 한마디를 14분 35초 한 편에 담은 어르신 아침 라디오. 유튜브 @살피소에서 들으세요.">
+<meta name="description" content="살피소 아침 라디오 1회 — 좋은 아침입니다. 7080 포크·발라드 4곡과 DJ의 아침 건강 한마디를 14분 36초 한 편에 담은 어르신 아침 라디오. 유튜브 @살피소에서 들으세요.">
 <title>살피소 아침 라디오 1회 — 좋은 아침입니다 | 7080 포크·발라드 14분</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -118,7 +122,7 @@ h2.warm::before { background:var(--amber); }
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="살피소">
 <meta property="og:title" content="살피소 아침 라디오 1회 — 좋은 아침입니다">
-<meta property="og:description" content="따뜻한 7080 포크·발라드 4곡과 DJ의 아침 이야기, 14분 35초 방송 안내.">
+<meta property="og:description" content="따뜻한 7080 포크·발라드 4곡과 DJ의 아침 이야기, 14분 36초 방송 안내.">
 <meta property="og:url" content="https://ban810512-netizen.github.io/inae1/radio.html">
 <meta property="og:image" content="https://ban810512-netizen.github.io/inae1/assets/radio-01-thumb.jpg">
 <meta property="og:image:width" content="1280">
@@ -145,24 +149,23 @@ h2.warm::before { background:var(--amber); }
   <section class="hero" aria-labelledby="radio-title">
     <p class="kicker">SALPISO MORNING RADIO · EP.01 겨울 아침</p>
     <h1 id="radio-title">살피소 아침 라디오 1회<br><em>좋은 아침입니다</em></h1>
-    <p class="lead">따뜻한 7080 포크·발라드 4곡과 DJ의 아침 건강 한마디를 14분 35초 한 편에 담았습니다. 아침 햇살 드는 창가에 앉아 따뜻한 차 한 잔과 함께 편안하게 틀어 놓기 좋은 라디오입니다.</p>
-    <div id="listen" class="listen-box" data-video-id="">
-      <!-- 방송 담당자가 영상의 내용과 게시 상태를 확인한 뒤 data-video-id에 정확한 11자리 YouTube 동영상 ID를 입력하면 직접 듣기 링크가 활성화됩니다. -->
-    <figure class="cover">
+    <p class="lead">따뜻한 7080 포크·발라드 4곡과 DJ의 아침 건강 한마디를 한 편에 담았습니다. 따뜻한 차 한 잔과 함께 겨울 아침을 열어 보세요.</p>
+    <div id="listen" class="listen-box" data-video-id="NToA3GdXTko">
+    <figure class="cover"><a href="https://www.youtube.com/watch?v=NToA3GdXTko" target="_blank" rel="noopener noreferrer" aria-label="살피소 아침 라디오 1회 유튜브에서 듣기 (새 창)">
       <img src="https://ban810512-netizen.github.io/inae1/assets/radio-01-thumb.jpg" width="1280" height="720" alt="한옥 아침 거실의 낮은 나무 상 위에 김이 오르는 차 한 잔과 주전자, 아랫목에 놓인 담요와 방석. 왼쪽에 '살피소 아침 라디오 EP.01 겨울 아침, 1번째 노래 아침 햇살 산책길' 안내 글씨" fetchpriority="high" decoding="async">
-    </figure>
+    <span class="playmark" aria-hidden="true">▶</span></a></figure>
       <div class="listen-content">
         <p class="episode-label">첫 방송 · 겨울 아침</p>
         <ul class="meta" aria-label="방송 정보">
-      <li>⏱ 14분 35초</li>
+      <li>⏱ 14분 36초</li>
       <li>♪ 4곡</li>
       <li class="warm">7080 포크·발라드</li>
     </ul>
         <div class="cta-row">
-          <a class="cta" data-radio-primary href="https://www.youtube.com/results?search_query=%EC%82%B4%ED%94%BC%EC%86%8C+%EC%95%84%EC%B9%A8+%EB%9D%BC%EB%94%94%EC%98%A4+1%ED%9A%8C" target="_blank" rel="noopener noreferrer">유튜브에서 이 방송 찾기 <span aria-hidden="true">↗</span></a>
+          <a class="cta" data-radio-primary href="https://www.youtube.com/watch?v=NToA3GdXTko" target="_blank" rel="noopener noreferrer">유튜브에서 1회 바로 듣기 <span aria-hidden="true">↗</span></a>
           <a class="cta sub-cta" href="https://www.youtube.com/@%EC%82%B4%ED%94%BC%EC%86%8C" target="_blank" rel="noopener noreferrer">살피소 유튜브 채널 <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="cta-note" id="listen-status">이 회차의 개별 영상 주소는 확인 중입니다. 검색 결과에 방송이 없으면 채널의 최신 동영상을 확인해 주세요. 링크는 새 창에서 열립니다.</p>
+        <p class="cta-note" id="listen-status">아래 방송 순서에서 시간을 누르면 유튜브에서 그 부분부터 들으실 수 있어요.</p>
       </div>
     </div>
     <nav class="section-nav" aria-label="방송 내용 바로가기">
@@ -173,10 +176,10 @@ h2.warm::before { background:var(--amber); }
   </section>
 
   <section aria-labelledby="timeline-title">
-    <h2 id="timeline-title">14분 35초, 이렇게 흘러갑니다</h2>
+    <h2 id="timeline-title">방송 순서 · 원하는 부분부터 듣기</h2>
     <ol class="timeline">
       <li class="seg talk">
-        <span class="time">00:00</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=0s" target="_blank" rel="noopener noreferrer" aria-label="좋은 아침입니다, 0분 0초부터 유튜브에서 듣기 (새 창)">00:00</a>
         <div class="seg-body">
           <span class="tag">오프닝</span>
           <strong>좋은 아침입니다</strong>
@@ -184,7 +187,7 @@ h2.warm::before { background:var(--amber); }
         </div>
       </li>
       <li class="seg song">
-        <span class="time">00:38</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=38s" target="_blank" rel="noopener noreferrer" aria-label="아침 햇살 산책길, 0분 38초부터 유튜브에서 듣기 (새 창)">00:38</a>
         <div class="seg-body">
           <span class="tag">♪ 1번째 노래</span>
           <strong>아침 햇살 산책길</strong>
@@ -192,7 +195,7 @@ h2.warm::before { background:var(--amber); }
         </div>
       </li>
       <li class="seg talk">
-        <span class="time">03:39</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=219s" target="_blank" rel="noopener noreferrer" aria-label="아침 물 한 잔, 기지개 한 번, 3분 39초부터 유튜브에서 듣기 (새 창)">03:39</a>
         <div class="seg-body">
           <span class="tag">잠깐의 이야기</span>
           <strong>아침 물 한 잔, 기지개 한 번</strong>
@@ -200,7 +203,7 @@ h2.warm::before { background:var(--amber); }
         </div>
       </li>
       <li class="seg song">
-        <span class="time">04:18</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=258s" target="_blank" rel="noopener noreferrer" aria-label="따뜻한 차 한 잔, 4분 18초부터 유튜브에서 듣기 (새 창)">04:18</a>
         <div class="seg-body">
           <span class="tag">♪ 2번째 노래</span>
           <strong>따뜻한 차 한 잔</strong>
@@ -208,7 +211,7 @@ h2.warm::before { background:var(--amber); }
         </div>
       </li>
       <li class="seg talk">
-        <span class="time">07:19</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=439s" target="_blank" rel="noopener noreferrer" aria-label="보온과 낙상, 이것만 조심하세요, 7분 19초부터 유튜브에서 듣기 (새 창)">07:19</a>
         <div class="seg-body">
           <span class="tag">잠깐의 이야기</span>
           <strong>보온과 낙상, 이것만 조심하세요</strong>
@@ -216,7 +219,7 @@ h2.warm::before { background:var(--amber); }
         </div>
       </li>
       <li class="seg song">
-        <span class="time">08:07</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=487s" target="_blank" rel="noopener noreferrer" aria-label="고향의 봄날, 8분 7초부터 유튜브에서 듣기 (새 창)">08:07</a>
         <div class="seg-body">
           <span class="tag">♪ 3번째 노래</span>
           <strong>고향의 봄날</strong>
@@ -224,7 +227,7 @@ h2.warm::before { background:var(--amber); }
         </div>
       </li>
       <li class="seg song">
-        <span class="time">11:08</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=668s" target="_blank" rel="noopener noreferrer" aria-label="함께 걷는 하루, 11분 8초부터 유튜브에서 듣기 (새 창)">11:08</a>
         <div class="seg-body">
           <span class="tag">♪ 4번째 노래</span>
           <strong>함께 걷는 하루</strong>
@@ -232,7 +235,7 @@ h2.warm::before { background:var(--amber); }
         </div>
       </li>
       <li class="seg talk">
-        <span class="time">14:10</span>
+        <a class="time" href="https://www.youtube.com/watch?v=NToA3GdXTko&amp;t=850s" target="_blank" rel="noopener noreferrer" aria-label="오늘도 건강하고 행복하게, 14분 10초부터 유튜브에서 듣기 (새 창)">14:10</a>
         <div class="seg-body">
           <span class="tag">엔딩</span>
           <strong>오늘도 건강하고 행복하게</strong>
@@ -301,13 +304,13 @@ h2.warm::before { background:var(--amber); }
     <h2 id="note-title">알아 두세요</h2>
     <ul>
       <li>노래 4곡과 DJ 목소리는 AI 기술로 새로 만든 창작 콘텐츠입니다. 기존 가수의 노래나 음원은 사용하지 않았습니다. (방송 제작 안내)</li>
-      <li>이 방송은 산청인애노인통합지원센터가 만든 '살피소 아침 라디오' 시리즈의 1회(겨울 아침)입니다. 14분 35초 · 1920×1080 가로 영상입니다.</li>
+      <li>이 방송은 산청인애노인통합지원센터가 만든 '살피소 아침 라디오' 시리즈의 1회(겨울 아침)입니다. 유튜브 재생 시간은 14분 36초입니다.</li>
       <li>어르신 댁에서, 경로당에서, 차 안에서 — 편안하게 틀어 놓고 들으세요. 운전 중에는 화면을 조작하지 마세요. 좋은 하루 되세요.</li>
     </ul>
   </section>
 
   <div class="cta-row bottom-cta">
-    <a class="cta" data-radio-primary href="https://www.youtube.com/results?search_query=%EC%82%B4%ED%94%BC%EC%86%8C+%EC%95%84%EC%B9%A8+%EB%9D%BC%EB%94%94%EC%98%A4+1%ED%9A%8C" target="_blank" rel="noopener noreferrer">유튜브에서 이 방송 찾기 <span aria-hidden="true">↗</span></a>
+    <a class="cta" data-radio-primary href="https://www.youtube.com/watch?v=NToA3GdXTko" target="_blank" rel="noopener noreferrer">유튜브에서 1회 바로 듣기 <span aria-hidden="true">↗</span></a>
   </div>
   <div class="back-row">
     <a class="back-btn" href="https://www.youtube.com/@%EC%82%B4%ED%94%BC%EC%86%8C" target="_blank" rel="noopener noreferrer">살피소 유튜브 채널 (새 창)</a>
@@ -331,18 +334,5 @@ h2.warm::before { background:var(--amber); }
 </footer>
 
 
-<script>
-(function() {
-  const box = document.getElementById('listen');
-  if (!box) return;
-  const id = box.dataset.videoId || '';
-  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-  const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
-  document.querySelectorAll('[data-radio-primary]').forEach(function(link) {
-    link.href = url;
-    link.textContent = '유튜브에서 방송 바로 듣기 ↗';
-  });
-  document.getElementById('listen-status').textContent = '유튜브의 해당 방송으로 이동합니다. 영상은 새 창에서 열립니다.';
-}());
-</script>
+
 </body></html>
