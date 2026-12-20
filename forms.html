@@ -312,6 +312,7 @@ section[id] { scroll-margin-top: 58px; }
     <p class="trust-note">살피소 자체 제작 실무 참고자료 · 자료 기준일 2026. 12. 20. · 기관에 적용하기 전 최신 사업안내 및 지정서식을 확인하세요.</p>
     <nav class="jump" aria-label="자료실 바로가기">
       <a href="index.html#find">전체 자료 검색</a>
+      <a href="planner.html">주간 활동계획표</a>
       <a href="https://ban810512-netizen.github.io/inae1/forms.html#elder"><span class="n">1</span>노인·재가 자료실 95종</a>
       <a href="https://ban810512-netizen.github.io/inae1/forms.html#facility"><span class="n">2</span>장애인거주시설 서식 60종</a>
     </nav>
@@ -1340,7 +1341,12 @@ if ('serviceWorker' in navigator) {
     var name = area.querySelector('.area-name').textContent.trim();
     var countLabel = area.querySelector('.area-count');
     var items = Array.from(area.querySelectorAll('.form-item')).map(function (element) {
-      return {element:element, match:normalize(name + ' ' + element.textContent)};
+      var title=normalize(element.querySelector('.form-title').textContent);
+      var aliases='';
+      if(title.includes('투약관리대장'))aliases=' 약먹는기록 약을먹는기록 복약기록 복용기록 투약기록';
+      if(title.includes('참여확인'))aliases=' 이용자서명 참여자서명 이용인서명';
+      if(title.includes('교대'))aliases+=' 교대근무 근무교대';
+      return {element:element, match:normalize(name + ' ' + element.textContent+aliases)};
     });
     var option = document.createElement('option');
     option.value = String(index);
