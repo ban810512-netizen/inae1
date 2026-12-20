@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#163A2A" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="살피소" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <meta name="description" content="18년차 센터장이 직접 만든 어르신 돌봄 · 사회복지 실무 허브. 경남 산청인애노인통합지원센터 반철영 센터장이 현장에서 바로 쓰는 실무서식 35종·어르신 활동 60종과 부모님 돌봄 정보를 나누는 곳입니다." />
 <title>살피소 | 18년차 센터장이 직접 만든 어르신 돌봄 · 사회복지 실무 허브</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -162,7 +168,7 @@ a{color:var(--green-2)}
         <span class="sc-thumb"><img src="assets/practice-thumb.jpg" width="720" height="540" alt="정돈된 사회복지 실무 서류철과 노트북, 펜이 놓인 깔끔한 책상" loading="lazy" decoding="async" /></span>
         <span class="sc-body">
           <span class="sc-name">살피소 자료실</span>
-          <span class="sc-desc">어르신·실무 95종 + 거주시설 서식 21종</span>
+          <span class="sc-desc">어르신·실무 95종 + 거주시설 서식 60종</span>
         </span>
         <span class="sc-arrow" aria-hidden="true">→</span>
       </a>
@@ -207,6 +213,14 @@ a{color:var(--green-2)}
     </div>
   </div>
 </footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 
 </body>
 </html>

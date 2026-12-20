@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#163A2A" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="살피소" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <meta name="description" content="처음 들어온 사회복지 실무자를 위한 살피소 실무자 TOP 5 가이드 — 어르신 활동 60종 자료집, 초기상담·욕구조사·서비스 계획 세트, 문서 작성실, 지도점검 체크리스트, 소통카드." />
 <title>살피소 실무자 TOP 5 가이드 — 오늘 뭐부터 쓰지?</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -369,6 +375,14 @@ footer a{color:var(--soft);text-decoration:none;font-weight:700}
     <p>살피소가 자체 제작한 참고자료이며 법정·지자체 지정서식을 대체하지 않습니다. · 기준일 2026. 12. 20.</p>
   </div>
 </footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 
 </body>
 </html>
