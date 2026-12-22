@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174c3f">
+  <title>사회복지 AI 실무센터 | 살피소</title>
+  <meta name="description" content="사업계획서부터 결과보고서까지, 사회복지 현장 문서를 작성하고 검토·저장·출력하는 살피소 실무센터입니다.">
+  <link rel="stylesheet" href="/inae1/care/practice-desk/desk.css?v=20261218-icon">
+  <script type="module" src="/inae1/care/practice-desk/desk.mjs?v=20261218-icon"></script>
+  <script type="module" src="/inae1/care/practice/reading.mjs"></script>
+
+</head>
+<body>
+  <header><div class="shell top"><a class="brand" href="https://salpiso-care.ban810512.chatgpt.site/inae1/"><span aria-hidden="true">✳</span> 살피소</a><button type="button" class="readingControl" data-reading aria-pressed="false">큰 글씨</button><a class="desk-youtube" href="https://www.youtube.com/@살피소" target="_blank" rel="noopener noreferrer" aria-label="살피소 유튜브 채널 열기 (새 창)"><svg width="30" height="22" viewBox="0 0 32 24" aria-hidden="true"><rect fill="#e52325" x=".6" y="1" width="30.8" height="22" rx="6.4"/><path d="M13 7v10l9-5Z" fill="white"/></svg>유튜브</a><a href="/inae1/care/practice-library.html">실무자료실</a></div></header>
+  <main class="shell">
+    <div class="intro"><h1>사회복지 AI 실무센터</h1><p>기관에서 확인한 내용으로 문서를 작성하고, 필요할 때 ChatGPT에 검토를 요청하세요.</p></div>
+    <div class="layout">
+      <aside><h2>작성할 문서</h2><nav id="types" aria-label="문서 종류"></nav><label class="mobile" for="typeSelect">문서 종류</label><select class="mobile" id="typeSelect"></select></aside>
+      <div class="work">
+        <section class="sheet">
+          <div class="sheet-head"><div><h2 id="title"></h2><p id="subtitle"></p></div><div class="samplePick"><label for="documentSample">가상 샘플 10종</label><select id="documentSample"></select><button id="example" type="button">예시 불러오기</button></div></div>
+          <form id="inputForm"><div id="fields"></div><p class="small">별표(*)는 필수 항목입니다. 이용자 실명·연락처 등 개인정보는 입력하지 마세요.</p><div class="actions"><button class="primary" type="submit">초안 만들기</button><button type="button" id="save">이 기기에 저장</button><button id="clear" type="button" class="quiet">비우기</button></div></form>
+          <p id="notice" class="status" role="status"></p>
+        </section>
+        <section class="sheet" id="output"><div class="sheet-head"><div><h2><label for="draft">작성 결과</label></h2><p>서식으로 만든 초안을 직접 고친 뒤 파일로 받거나 인쇄할 수 있습니다.</p></div></div>
+          <p id="changed" class="flag" hidden>입력 항목이 바뀌었습니다. 변경 사항을 반영하려면 ‘초안 만들기’를 다시 눌러 주세요.</p>
+          <textarea id="draft" rows="12" placeholder="초안을 만들면 이곳에 문서가 표시됩니다."></textarea>
+          <div class="actions"><button id="check">누락·수치 점검</button><button id="word">Word 받기</button><button id="text">TXT 받기</button><button id="print">인쇄 / PDF</button></div>
+          <div id="review" aria-live="polite" hidden></div>
+          <details id="ai"><summary>ChatGPT로 문장·내용 검토하기</summary><p>아래 버튼으로 검토 요청문과 현재 초안을 복사한 뒤 ChatGPT 대화창에 붙여넣으세요. 공고문이나 기관 기준이 있으면 함께 첨부하세요.</p><div class="actions"><button id="copy">검토 요청문 복사</button><a class="button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기</a></div><p id="clipStatus" role="status"></p><textarea id="manualCopy" hidden readonly aria-label="검토 요청문 직접 복사"></textarea></details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell">산청인애노인통합지원센터 · 살피소</footer><div id="paper" aria-hidden="true"></div>
+</body>
+</html>

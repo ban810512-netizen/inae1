@@ -1,7 +1,7 @@
 /* 살피소 포털 v3: 자체 경로의 공개 페이지 및 이미지에만 적용. */
 'use strict';
 const PREFIX = 'salpiso-portal-';
-const CACHE_NAME = PREFIX + 'v3';
+const CACHE_NAME = PREFIX + 'v4';
 const CORE = [
   './', './index.html', './forms.html', './grants.html', './top5.html', './radio.html', './notes.html',
   './planner.html', './note-meal.html', './note-choice.html', './note-meeting.html', './note-review.html', './note-family.html', './note-visit.html', './note-record.html',
